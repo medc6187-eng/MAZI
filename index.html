@@ -338,6 +338,13 @@
     .report-bar h3 { flex: 1 1 200px; color: var(--primary); font-size: 1.05rem; }
     #reportFrame { flex: 1; border: 1px solid var(--border); border-radius: 10px; background: #fff; width: 100%; }
     .names-red { color: var(--danger); } .names-or { color: var(--warning); }
+    #lockScreen { position: fixed; inset: 0; z-index: 5000; background: linear-gradient(135deg, #0b2d2e, #134e4a); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    #lockScreen.hide { display: none; }
+    .lock-box { background: #fff; border-radius: 20px; padding: 26px; max-width: 400px; width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    .lock-ic { width: 66px; height: 66px; margin: 0 auto; border-radius: 18px; background: linear-gradient(135deg, #0f3d3e, #1b6668); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .lock-ic .ic { width: 34px; height: 34px; }
+    .lock-box input { text-align: center; font-size: 1.1rem; letter-spacing: 2px; }
+    .lock-now { margin: auto 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); padding: 11px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -359,6 +366,7 @@
 <aside id="drawer">
   <div class="drawer-head"><span>القائمة الرئيسية</span><button type="button" class="x-btn" onclick="toggleDrawer(false)">✖</button></div>
   <nav id="drawerNav"></nav>
+  <button type="button" class="lock-now" onclick="lockApp()">🔒 قفل الآن</button>
 </aside>
 
 <main>
@@ -638,6 +646,17 @@
   <section id="archive" class="section">
     <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">الأرشيف والتقارير النهائية</div></div>
     <div class="panel">
+      <h2>الأمان والقفل</h2>
+      <p class="hint">كل بيانات التلاميذ والسجلات مشفّرة (AES-256) داخل الجهاز ولا تُقرأ إلا بعد إدخال الرمز. اترك الخانة فارغة للإبقاء على الرمز الحالي. ملفات التقارير والنسخ الاحتياطية التي تُحفظ على القرص أو تُنزَّل غير مشفّرة، فاحفظها في مكان محمي.</p>
+      <div class="controls-row">
+        <label>رمز المدير الجديد: <input type="password" id="secDirNew" autocomplete="off" /></label>
+        <label>رمز المراقب الجديد: <input type="password" id="secMonNew" autocomplete="off" /></label>
+        <label>القفل التلقائي بعد (دقائق): <input type="number" id="secIdle" min="1" max="120" style="width:90px" /></label>
+        <button type="button" class="btn btn-primary" onclick="saveSecurity()">💾 حفظ إعدادات الأمان</button>
+        <button type="button" class="btn btn-danger" onclick="lockApp()">🔒 قفل الآن</button>
+      </div>
+    </div>
+    <div class="panel">
       <h2>التخزين على القرص الصلب</h2>
       <p class="hint">اختر مجلداً على حاسوب المدير مرة واحدة (متصفح Chrome أو Edge). عند نهاية كل يوم يُصدَر التقرير النهائي آلياً ويُحفظ داخله: مجلد «التقارير» (ملف جاهز للطباعة وPDF) ومجلد «البيانات» (كل تسجيلات اليوم) مع نسخة احتياطية كاملة. دون اختيار مجلد، يُنزَّل الملف عند الضغط على «تخزين».</p>
       <div class="controls-row">
@@ -739,6 +758,17 @@
   </div>
 </div>
 <div id="toast"></div>
+<div id="lockScreen"><div class="lock-box">
+  <div class="lock-ic">🔒</div>
+  <h2 id="lockTitle" style="border:0;margin:0;color:var(--primary)">التطبيق مقفل</h2>
+  <p id="lockMsg" class="hint" style="margin:0"></p>
+  <input type="password" id="lockPin" autocomplete="off" onkeydown="if(event.key==='Enter') lockSubmit()" />
+  <input type="password" id="lockPin2" placeholder="تأكيد رمز المدير" autocomplete="off" style="display:none" />
+  <input type="password" id="lockMon" placeholder="رمز المراقب (اختياري)" autocomplete="off" style="display:none" />
+  <button type="button" id="lockBtn" class="btn btn-primary" style="justify-content:center" onclick="lockSubmit()">فتح</button>
+  <div id="lockErr" class="scan-status dup" style="display:none;margin:0"></div>
+  <button type="button" id="lockWipe" class="btn btn-outline" style="justify-content:center;font-size:.8rem" onclick="lockWipe()">نسيت الرمز؟ مسح بيانات الجهاز</button>
+</div></div>
 
 
 <script>
@@ -770,10 +800,11 @@
     catch (e) { return fallback; }
   }
 
-  let classesList = safeParse("mazari_classes", defaultClasses);
-  let people = safeParse("mazari_people", defaultPeople);
-  let logs = safeParse("mazari_logs", []);
-  let subs = safeParse("mazari_subs", []);
+  let SEC = safeParse("mazari_sec", null), SEC_OPEN = !SEC, ROLE = "dir", DEK = null;
+  let classesList = SEC ? [] : safeParse("mazari_classes", defaultClasses);
+  let people = SEC ? [] : safeParse("mazari_people", defaultPeople);
+  let logs = SEC ? [] : safeParse("mazari_logs", []);
+  let subs = SEC ? [] : safeParse("mazari_subs", []);
   let gscriptUrl = localStorage.getItem("mazari_gscript_url") || "";
   let gAdminToken = localStorage.getItem("mazari_gtoken") || "";
   let editingOriginalId = null;
@@ -815,6 +846,7 @@
   })();
 
   function saveState() {
+    if (SEC) { if (SEC_OPEN) secPersist(); return; }
     try {
       localStorage.setItem("mazari_classes", JSON.stringify(classesList));
       localStorage.setItem("mazari_people", JSON.stringify(people));
@@ -824,6 +856,8 @@
   }
 
   function switchTab(tabId) {
+    if (SEC && !SEC_OPEN) return;
+    if (ROLE === "mon" && !["home", "scanner"].includes(tabId)) return;
     document.querySelectorAll(".section").forEach(x => x.classList.remove("active"));
     $(tabId).classList.add("active");
     document.querySelectorAll("#drawerNav button").forEach(x => x.classList.toggle("active", x.dataset.tab === tabId));
@@ -972,6 +1006,7 @@
     const nowMs = Date.now();
     if (lastScanCooldown[code] && nowMs - lastScanCooldown[code] < 2500) return;
     lastScanCooldown[code] = nowMs;
+    if (typeof armIdle === "function") armIdle();
 
     const statusBox = $("scanStatusMsg");
     const person = people.find(p => p.id.toUpperCase() === code);
@@ -1708,6 +1743,7 @@
   }
 
   async function fetchFromGoogleSheet(silent = false) {
+    if (SEC && !SEC_OPEN) return;
     const url = currentGsUrl();
     if (!url) { if (!silent) setGStatus("⚠️ يرجى إدخال رابط Google Apps Script Web App أولاً.", false); return; }
     try {
@@ -1807,14 +1843,15 @@
     home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
     back: '<path d="M9 6l6 6-6 6"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const EMOJI_ICON = {
     "📷": "camera", "▶": "play", "⏹": "stop", "📊": "chart", "🏫": "school", "👨‍🏫": "teacher", "🪪": "idcard",
     "📋": "clip", "📝": "file", "🖨": "print", "👁": "eye", "🔗": "link", "✏": "edit", "🗑": "trash", "➕": "plus",
     "📥": "download", "📤": "send", "🔄": "refresh", "☁": "cloud", "⏱": "clock", "💾": "save", "📖": "book",
     "🔍": "search", "📁": "folder", "🚫": "ban", "✅": "check", "⚠": "alert", "📦": "pack", "🗄": "archive",
-    "🔙": "back", "☰": "menu", "✖": "x"
+    "🔙": "back", "☰": "menu", "✖": "x", "🔒": "lock"
   };
   const emojiAll = new RegExp("(" + Object.keys(EMOJI_ICON).join("|") + ")\\uFE0F?", "g");
   const emojiOne = new RegExp("(" + Object.keys(EMOJI_ICON).join("|") + ")");
@@ -1851,7 +1888,7 @@
   function buildNav() {
     $("drawerNav").innerHTML = NAV.map(n => `<button type="button" data-tab="${n.id}" onclick="switchTab('${n.id}')">${svgIcon(n.ic)}<span>${n.t}</span></button>`).join("");
     $("homeGrid").innerHTML = NAV.filter(n => n.id !== "home").map(n =>
-      `<button type="button" class="home-tile" onclick="switchTab('${n.id}')"><span class="ht-ic">${svgIcon(n.ic)}</span><b>${n.t}</b><small>${n.d}</small></button>`).join("");
+      `<button type="button" class="home-tile" data-tab="${n.id}" onclick="switchTab('${n.id}')"><span class="ht-ic">${svgIcon(n.ic)}</span><b>${n.t}</b><small>${n.d}</small></button>`).join("");
   }
   function toggleDrawer(force) {
     const open = force === undefined ? !$("drawer").classList.contains("open") : force;
@@ -2060,7 +2097,7 @@
   const fullBackup = () => ({ app: "mazari", version: 2, exportedAt: new Date().toISOString(), classesList, people, logs, subs, archive });
 
   async function saveDayToDisk(date, interactive, data) {
-    if (!data) { try { data = await idb.get("day:" + date); } catch (e) {} }
+    if (!data) { try { data = await secGetDay(date); } catch (e) {} }
     if (!data) return false;
     const html = buildReportHtml({ from: date, to: date, title: `التقرير النهائي لليوم ${date}`, snap: data });
     if (dirHandle && await ensureDiskPermission(interactive)) {
@@ -2122,7 +2159,7 @@
     if (i >= 0) archive[i] = meta; else archive.push(meta);
     archive.sort((a, b) => b.date.localeCompare(a.date));
     saveArchiveMeta();
-    try { await idb.set("day:" + date, data); } catch (e) {}
+    try { await secPutDay(date, data); } catch (e) {}
     const r = await saveDayToDisk(date, !auto, data);
     updateDiskStatus();
     if ($("archive").classList.contains("active")) renderArchive();
@@ -2137,7 +2174,7 @@
 
   let dayBusy = false;
   async function autoDayCheck() {
-    if (dayBusy) return; dayBusy = true;
+    if (dayBusy || (SEC && !SEC_OPEN)) return; dayBusy = true;
     try {
       const n = new Date(), hhmm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"), today = todayISO();
       const dates = [...new Set([...logs.map(l => l.date), ...subs.map(s => s.date)])]
@@ -2147,7 +2184,7 @@
   }
 
   async function previewDay(date, print) {
-    let data = null; try { data = await idb.get("day:" + date); } catch (e) {}
+    let data = null; try { data = await secGetDay(date); } catch (e) {}
     if (!data) return alert("بيانات هذا اليوم غير متوفرة في الأرشيف.");
     showReport({ from: date, to: date, title: `التقرير النهائي لليوم ${date}`, snap: data }, { print });
   }
@@ -2165,6 +2202,7 @@
   function renderArchive() {
     updateDiskStatus();
     $("endTimeInput").value = endTime;
+    if ($("secIdle")) $("secIdle").value = (SEC && SEC.idle) || 10;
     if (!$("closeDate").value) $("closeDate").value = todayISO();
     const sel = $("rpClass"), keep = sel.value;
     sel.innerHTML = `<option value="">كل الأقسام</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -2193,7 +2231,7 @@
         if (!d || d.app !== "mazari") throw new Error("bad");
         if (!confirm("سيتم استبدال البيانات الحالية بمحتوى النسخة الاحتياطية. المتابعة؟")) return;
         classesList = d.classesList || classesList; people = d.people || people; logs = d.logs || logs; subs = d.subs || subs; archive = d.archive || archive;
-        saveArchiveMeta(); saveState(); location.reload();
+        saveArchiveMeta(); saveState(); (SEC ? secPersistNow() : Promise.resolve()).then(() => location.reload());
       } catch (err) { alert("ملف نسخة احتياطية غير صالح."); }
       ev.target.value = "";
     };
@@ -2211,6 +2249,182 @@
     setInterval(autoDayCheck, 60000);
   }
 
+  // ================= الأمان: قفل + تشفير AES-GCM (مفتاح البيانات يُغلَّف برمز كل دور) =================
+  const SEC_ON_ = () => !!SEC;
+  const _te = new TextEncoder(), _td = new TextDecoder();
+  const b64e = buf => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64d = str => { const s = atob(str), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  const PBKDF_ITER = 200000;
+  async function kekFrom(pin, salt, iter) {
+    const km = await crypto.subtle.importKey("raw", _te.encode(pin), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function wrapFor(pin, raw) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const kek = await kekFrom(pin, salt, PBKDF_ITER);
+    const wrap = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, kek, raw);
+    return { salt: b64e(salt), iv: b64e(iv), iter: PBKDF_ITER, wrap: b64e(wrap) };
+  }
+  async function aesEnc(text) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, DEK, _te.encode(text));
+    return b64e(iv) + "." + b64e(ct);
+  }
+  async function aesDec(blob) {
+    const [a, b] = blob.split(".");
+    return _td.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(a) }, DEK, b64d(b)));
+  }
+  async function tryUnlock(pin) {
+    for (const role of ["dir", "mon"]) {
+      const r = SEC[role]; if (!r) continue;
+      try {
+        const kek = await kekFrom(pin, b64d(r.salt), r.iter);
+        const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(r.iv) }, kek, b64d(r.wrap));
+        DEK = await crypto.subtle.importKey("raw", raw, "AES-GCM", true, ["encrypt", "decrypt"]);
+        return role;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  // حفظ مشفّر (يستبدل الحفظ العادي عند تفعيل القفل)
+  let persistT = null, persistP = Promise.resolve();
+  function secPersist() { clearTimeout(persistT); persistT = setTimeout(secPersistNow, 300); }
+  function secPersistNow() {
+    clearTimeout(persistT);
+    if (!SEC || !SEC_OPEN || !DEK) return persistP;
+    const snap = JSON.stringify({ classesList, people, logs, subs });
+    persistP = persistP.then(async () => {
+      try { localStorage.setItem("mazari_enc", await aesEnc(snap)); } catch (e) { toast("تعذر الحفظ: مساحة التخزين ممتلئة"); }
+    });
+    return persistP;
+  }
+  async function secPutDay(d, data) {
+    if (SEC && DEK) return idb.set("day:" + d, { __enc: await aesEnc(JSON.stringify(data)) });
+    return idb.set("day:" + d, data);
+  }
+  async function secGetDay(d) {
+    const v = await idb.get("day:" + d);
+    return v && v.__enc ? JSON.parse(await aesDec(v.__enc)) : v;
+  }
+
+  // شاشة القفل
+  let lockMode = "unlock";
+  const failState = () => safeParse("mazari_fail", { n: 0, until: 0 });
+  function showLock(mode) {
+    lockMode = mode; const setup = mode === "setup";
+    $("lockScreen").classList.remove("hide");
+    $("lockTitle").textContent = setup ? "إعداد قفل التطبيق" : "التطبيق مقفل";
+    $("lockMsg").textContent = setup
+      ? "اختر رمز المدير (6 أحرف فأكثر، والأفضل 8 مع حروف وأرقام) ورمزاً للمراقبين. لا يمكن استرجاع الرمز إن نُسي، فاحتفظ بنسخة احتياطية."
+      : "أدخل رمز الدخول (مدير أو مراقب).";
+    $("lockPin").placeholder = setup ? "رمز المدير" : "رمز الدخول";
+    ["lockPin2", "lockMon"].forEach(i => { $(i).style.display = setup ? "" : "none"; });
+    $("lockBtn").textContent = setup ? "حفظ وتفعيل القفل" : "فتح";
+    $("lockWipe").style.display = setup ? "none" : "";
+    ["lockPin", "lockPin2", "lockMon"].forEach(i => { $(i).value = ""; });
+    const e = $("lockErr");
+    if (!window.crypto || !crypto.subtle) { e.style.display = "block"; e.textContent = "القفل يتطلب صفحة آمنة (https). افتح الرابط من GitHub Pages وليس من ملف أو تطبيق."; }
+    else e.style.display = "none";
+    setTimeout(() => $("lockPin").focus(), 60);
+  }
+  async function lockSubmit() {
+    const err = m => { const e = $("lockErr"); e.style.display = "block"; e.textContent = m; };
+    if (!window.crypto || !crypto.subtle) return err("القفل يتطلب صفحة آمنة (https).");
+    const pin = $("lockPin").value;
+    $("lockBtn").disabled = true;
+    try {
+      if (lockMode === "setup") {
+        const p2 = $("lockPin2").value, mon = $("lockMon").value;
+        if (pin.length < 6) return err("رمز المدير 6 أحرف على الأقل.");
+        if (pin !== p2) return err("تأكيد رمز المدير غير مطابق.");
+        if (mon && (mon.length < 6 || mon === pin)) return err("رمز المراقب 6 أحرف على الأقل ويختلف عن رمز المدير.");
+        const raw = crypto.getRandomValues(new Uint8Array(32));
+        const sec = { v: 1, idle: 10, dir: await wrapFor(pin, raw), mon: mon ? await wrapFor(mon, raw) : null };
+        DEK = await crypto.subtle.importKey("raw", raw, "AES-GCM", true, ["encrypt", "decrypt"]);
+        SEC = sec; SEC_OPEN = true; ROLE = "dir";
+        await secPersistNow();
+        if (!localStorage.getItem("mazari_enc")) { SEC = null; DEK = null; return err("تعذر تشفير البيانات."); }
+        localStorage.setItem("mazari_sec", JSON.stringify(sec));
+        ["mazari_classes", "mazari_people", "mazari_logs", "mazari_subs"].forEach(k => localStorage.removeItem(k));
+      } else {
+        const f = failState();
+        if (Date.now() < f.until) return err(`محاولات خاطئة كثيرة. انتظر ${Math.ceil((f.until - Date.now()) / 1000)} ثانية.`);
+        const role = await tryUnlock(pin);
+        if (!role) {
+          f.n++; if (f.n >= 3) f.until = Date.now() + Math.min(30 * 2 ** (f.n - 3), 3600) * 1000;
+          try { localStorage.setItem("mazari_fail", JSON.stringify(f)); } catch (e) {}
+          return err("الرمز غير صحيح.");
+        }
+        try { localStorage.setItem("mazari_fail", JSON.stringify({ n: 0, until: 0 })); } catch (e) {}
+        ROLE = role;
+        const blob = localStorage.getItem("mazari_enc");
+        if (blob) { const d = JSON.parse(await aesDec(blob)); classesList = d.classesList || []; people = d.people || []; logs = d.logs || []; subs = d.subs || []; }
+        SEC_OPEN = true;
+      }
+      postUnlock();
+    } catch (e) { err("خطأ: " + (e.message || e)); }
+    finally { $("lockBtn").disabled = false; }
+  }
+  function postUnlock() {
+    $("lockScreen").classList.add("hide");
+    ["lockPin", "lockPin2", "lockMon"].forEach(i => { $(i).value = ""; });
+    applyRole(); populateClassSelectors(); renderCards(); renderClasses(); renderRecentScans(); renderHome();
+    armIdle(); switchTab("home");
+  }
+  function applyRole() {
+    const mon = ROLE === "mon";
+    document.querySelectorAll("#drawerNav button[data-tab], .home-tile").forEach(b => { b.style.display = (mon && !MON_TABS.includes(b.dataset.tab)) ? "none" : ""; });
+    const mp = $("monitorSubsBody").closest(".panel"); if (mp) mp.style.display = mon ? "none" : "";
+    document.querySelectorAll('#scanner button[onclick^="showReport"], #scanner button[onclick^="storeDay"], #scanner button[onclick*="archive"]').forEach(b => { b.style.display = mon ? "none" : ""; });
+  }
+  const MON_TABS = ["home", "scanner"];
+
+  async function lockApp() {
+    if (!SEC || !SEC_OPEN) return;
+    await secPersistNow();
+    stopCamera();
+    ["previewModal", "editModal", "reportModal"].forEach(id => $(id).classList.remove("open"));
+    $("a4Print").innerHTML = ""; $("reportFrame").srcdoc = ""; $("previewContainer").innerHTML = "";
+    SEC_OPEN = false; DEK = null; ROLE = "dir"; currentReport = null;
+    classesList = []; people = []; logs = []; subs = [];
+    [renderCards, renderClasses, renderRecentScans, renderTeachers, renderDashboard, renderLogs, renderGformTable, renderArchive, renderHome].forEach(f => { try { f(); } catch (e) {} });
+    toggleDrawer(false);
+    showLock("unlock");
+  }
+  let idleT = null, lastActive = Date.now();
+  function armIdle() {
+    lastActive = Date.now(); clearTimeout(idleT);
+    if (SEC && SEC_OPEN) idleT = setTimeout(lockApp, (SEC.idle || 10) * 60000);
+  }
+  ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, () => { if (SEC && SEC_OPEN) armIdle(); }, { passive: true }));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && SEC && SEC_OPEN && Date.now() - lastActive > (SEC.idle || 10) * 60000) lockApp();
+  });
+  function lockWipe() {
+    if (!confirm("نسيت الرمز؟ سيتم مسح كل بيانات البرنامج من هذا الجهاز نهائياً (يمكن استعادتها من نسخة احتياطية). المتابعة؟")) return;
+    if (!confirm("تأكيد أخير: مسح كل البيانات؟")) return;
+    Object.keys(localStorage).filter(k => k.startsWith("mazari_")).forEach(k => localStorage.removeItem(k));
+    try { indexedDB.deleteDatabase("mazari_db"); } catch (e) {}
+    setTimeout(() => location.reload(), 400);
+  }
+  async function saveSecurity() {
+    if (!SEC || ROLE !== "dir" || !DEK) return;
+    const d = $("secDirNew").value, m = $("secMonNew").value, idle = parseInt($("secIdle").value, 10) || 10;
+    if ((d && d.length < 6) || (m && m.length < 6)) return alert("الرمز 6 أحرف على الأقل.");
+    if (d && m && d === m) return alert("يجب أن يختلف رمز المراقب عن رمز المدير.");
+    const raw = new Uint8Array(await crypto.subtle.exportKey("raw", DEK));
+    if (d) SEC.dir = await wrapFor(d, raw);
+    if (m) SEC.mon = await wrapFor(m, raw);
+    SEC.idle = Math.min(Math.max(idle, 1), 120);
+    localStorage.setItem("mazari_sec", JSON.stringify(SEC));
+    $("secDirNew").value = ""; $("secMonNew").value = "";
+    armIdle(); toast("تم حفظ إعدادات الأمان");
+  }
+  function initLock() {
+    showLock(SEC ? "unlock" : "setup");
+  }
+
   // ================= تشغيل أولي =================
   saveState();
   populateClassSelectors();
@@ -2219,6 +2433,7 @@
   renderRecentScans();
   if (gscriptUrl) toggleAutoPoll();
   initNew();
+  initLock();
 </script>
 </body>
 </html>
