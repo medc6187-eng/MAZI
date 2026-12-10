@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@600;700&display=swap');
 
     :root {
       --primary: #0f3d3e;
@@ -26,7 +26,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -202,7 +202,7 @@
       padding: 2mm 2.5mm;
       overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
       color: #0f172a;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
@@ -292,41 +292,92 @@
       .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
       .a4-sheet .bio-card { box-shadow: none; }
     }
+
+    /* ===== إضافات النسخة الجديدة ===== */
+    html { font-size: 17px; }
+    input[type="time"] { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.9rem; background: #fff; }
+    .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+    .btn .ic { width: 1.1em; height: 1.1em; }
+    .tile-icon .ic { width: 1.15em; height: 1.15em; color: var(--primary); }
+
+    .menu-btn { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.28); width: 46px; height: 46px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; transition: background .2s; }
+    .menu-btn:hover { background: rgba(255,255,255,.28); }
+    .header-top { justify-content: flex-start !important; }
+    .header-top .school-brand { flex: 1; }
+    .sync-pill { cursor: pointer; }
+    .dot.online { background: #22c55e; }
+
+    #drawer { position: fixed; top: 0; bottom: 0; right: 0; width: 300px; max-width: 86vw; background: linear-gradient(180deg, #0b2d2e 0%, #134e4a 100%); color: #fff; z-index: 1000; transform: translateX(105%); transition: transform .3s ease; display: flex; flex-direction: column; box-shadow: -10px 0 34px rgba(0,0,0,.4); }
+    #drawer.open { transform: none; }
+    #drawerOverlay { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 999; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    #drawerOverlay.open { opacity: 1; pointer-events: auto; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px; border-bottom: 1px solid rgba(255,255,255,.16); font-weight: 700; font-size: 1.1rem; }
+    .x-btn { background: rgba(255,255,255,.12); color: #fff; border: 0; width: 36px; height: 36px; border-radius: 10px; cursor: pointer; }
+    #drawerNav { display: flex; flex-direction: column; gap: 6px; padding: 12px; overflow-y: auto; }
+    #drawerNav button { display: flex; align-items: center; gap: 12px; background: transparent; color: #fff; border: 1px solid transparent; padding: 12px 14px; border-radius: 12px; font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer; text-align: right; transition: background .2s; }
+    #drawerNav button .ic { width: 1.35em; height: 1.35em; }
+    #drawerNav button:hover { background: rgba(255,255,255,.13); }
+    #drawerNav button.active { background: #fff; color: var(--primary); }
+
+    .backbar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .back-title { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+
+    .hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+    .hero .grid-4 { flex: 1 1 560px; }
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .home-tile { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font: inherit; color: var(--text); box-shadow: 0 3px 10px rgba(15,23,42,.05); transition: transform .18s, box-shadow .2s, border-color .2s; }
+    .home-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,61,62,.18); border-color: var(--primary-light); }
+    .home-tile .ht-ic { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg, #0f3d3e, #1b6668); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .home-tile .ht-ic .ic { width: 32px; height: 32px; }
+    .home-tile b { font-size: 1.15rem; color: var(--primary); }
+    .home-tile small { color: var(--muted); font-size: .85rem; text-align: center; line-height: 1.4; }
+
+    #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #0f3d3e; color: #fff; padding: 11px 22px; border-radius: 12px; z-index: 3000; display: none; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: 90vw; }
+    .report-box { max-width: 1000px !important; height: 92vh; display: flex; flex-direction: column; padding: 12px !important; overflow: hidden !important; }
+    .report-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .report-bar h3 { flex: 1 1 200px; color: var(--primary); font-size: 1.05rem; }
+    #reportFrame { flex: 1; border: 1px solid var(--border); border-radius: 10px; background: #fff; width: 100%; }
+    .names-red { color: var(--danger); } .names-or { color: var(--warning); }
   </style>
 </head>
 <body>
 
 <header>
   <div class="header-top">
+    <button type="button" class="menu-btn" onclick="toggleDrawer()" title="القائمة">☰</button>
     <div class="school-brand">
       <h1>إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</h1>
-      <p>نظام الحضور والغياب والبطاقات (3 سنوات) — قراءة QR بالكاميرا + نماذج الأقسام عبر Google Sheets</p>
+      <p>نظام الحضور والغياب والبطاقات — قراءة QR بالكاميرا + نماذج الأقسام + أرشيف وتقارير نهائية</p>
     </div>
-    <div class="sync-pill">
-      <span class="dot" id="syncDot"></span>
-      <span id="syncText">وضع أوف لاين محلي</span>
+    <div class="sync-pill" onclick="switchTab('archive')" title="مكان التخزين على القرص">
+      <span class="dot" id="diskDot"></span>
+      <span id="diskText">التخزين: لم يُحدَّد مجلد</span>
     </div>
   </div>
-  <nav class="tabs">
-    <button type="button" class="active" onclick="switchTab('scanner', this)">📷 الدخول والخروج (كاميرا)</button>
-    <button type="button" onclick="switchTab('dashboard', this)">📊 الحصيلة اليومية والساعية</button>
-    <button type="button" onclick="switchTab('classes', this)">🏫 الأقسام</button>
-    <button type="button" onclick="switchTab('teachers', this)">👨‍🏫 قاعدة الأساتذة</button>
-    <button type="button" onclick="switchTab('cards', this)">🪪 كل البطاقات</button>
-    <button type="button" onclick="switchTab('logs', this)">📋 السجل والتقارير</button>
-    <button type="button" onclick="switchTab('gforms', this)">📝 ربط Google Sheets</button>
-    <button type="button" onclick="switchTab('sync', this)">📶 الربط عبر Wi-Fi</button>
-    <button type="button" id="tabParent" onclick="switchTab('parent', this)">👨‍👩‍👧 فضاء الولي</button>
-  </nav>
 </header>
+<div id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside id="drawer">
+  <div class="drawer-head"><span>القائمة الرئيسية</span><button type="button" class="x-btn" onclick="toggleDrawer(false)">✖</button></div>
+  <nav id="drawerNav"></nav>
+</aside>
 
 <main>
+  <!-- ============ الرئيسية ============ -->
+  <section id="home" class="section active">
+    <div class="panel hero">
+      <div><h2 style="border:0;margin:0;padding:0;">الشاشة الرئيسية</h2><div class="hint" id="homeDate" style="margin:0"></div></div>
+      <div class="grid-4" id="homeKpis" style="margin:0"></div>
+    </div>
+    <div class="home-grid" id="homeGrid"></div>
+  </section>
+
   <!-- ============ الكاميرا ============ -->
-  <section id="scanner" class="section active">
+  <section id="scanner" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">التسجيل بمسح الكاميرا</div></div>
     <div class="panel">
       <h2>القراءة الحية لرمز QR (دخول / خروج / حضور)</h2>
       <div class="controls-row">
-        <label>التاريخ: <input type="date" id="scanDate" /></label>
+        <label>التاريخ: <input type="date" id="scanDate" onchange="renderMonitorSubs()" /></label>
         <label>الحصة: <select id="scanPeriod"></select></label>
         <label>نوع التسجيل:
           <select id="scanStatusType">
@@ -337,13 +388,21 @@
             <option value="متأخر">تسجيل تأخر (حصة)</option>
           </select>
         </label>
-        <select id="cameraSelect" title="اختر الكاميرا"></select>
+        <select id="cameraSelect" title="اختر الكاميرا" style="display:none"></select>
       </div>
 
       <div class="controls-row">
         <button type="button" class="btn btn-primary" onclick="startCamera()">▶️ تشغيل الكاميرا</button>
         <button type="button" class="btn btn-danger" onclick="stopCamera()">⏹️ إيقاف الكاميرا</button>
         <input type="text" id="manualCodeInput" placeholder="إدخال يدوي سريع ثم Enter" onkeydown="if(event.key==='Enter') processScannedCode(this.value)" />
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="btn btn-success" onclick="sendSession()">📤 إرسال واعتماد التسجيل</button>
+        <button type="button" class="btn btn-accent" onclick="showReport(dayOpts())">👁️ معاينة التقرير</button>
+        <button type="button" class="btn btn-primary" onclick="showReport(dayOpts(),{print:true})">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn btn-warning" onclick="storeDay()">💾 تخزين على القرص</button>
+        <button type="button" class="btn btn-outline" onclick="switchTab('archive')">🗄️ الأرشيف</button>
       </div>
 
       <div class="scanner-layout">
@@ -366,10 +425,22 @@
         </div>
       </div>
     </div>
+
+    <div class="panel">
+      <h2>إرساليات المراقبين (الغياب والتأخر) لهذا التاريخ</h2>
+      <p class="hint">ما يرسله المراقبون من نماذج الأقسام يصل إلى هنا آلياً مع أسماء الغائبين والمتأخرين، ثم يدخل في الحصيلة (تبويب «الحصيلة») وفي التقرير النهائي لليوم.</p>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>وقت الإرسال</th><th>الحصة</th><th>القسم</th><th>المادة / الأستاذ</th><th>غياب</th><th>تأخر</th><th>المراقب</th><th>أسماء الغائبين</th><th>أسماء المتأخرين</th></tr></thead>
+          <tbody id="monitorSubsBody"></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <!-- ============ الحصيلة ============ -->
   <section id="dashboard" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">الحصيلة اليومية والساعية</div></div>
     <div class="panel">
       <div class="controls-row" style="margin-bottom:0;">
         <label>اليوم المعروض: <input type="date" id="dashDate" onchange="renderDashboard()" /></label>
@@ -419,6 +490,7 @@
 
   <!-- ============ الأقسام ============ -->
   <section id="classes" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">الأقسام</div></div>
     <div class="panel">
       <h2>الأقسام (<span id="classesCount">0</span> قسماً — <span id="studentsCount">0</span> تلميذاً)</h2>
       <p class="hint">لكل قسم أيقونة: ارفع ملف Excel/CSV فيه أعمدة (اللقب، الاسم، ويمكن إضافة المعرف، السن، الولي/الهاتف) فتتولد بطاقات التلاميذ آلياً، ثم اطبع البطاقات مرتبة على A4 (10 بطاقات في الورقة) وبطاقة القسم (QR لنموذج الغياب).</p>
@@ -441,6 +513,7 @@
 
   <!-- ============ الأساتذة ============ -->
   <section id="teachers" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">قاعدة الأساتذة</div></div>
     <div class="panel">
       <h2>قاعدة الأساتذة</h2>
       <p class="hint">أعمدة ملف الأساتذة: اللقب، الاسم، المادة، الهاتف، ملاحظات (+ ID اختياري). يُرفع الملف فتتولد بطاقات الأساتذة وتظهر أسماؤهم في قائمة نموذج الغياب. الملاحظات التي يكتبها المراقبون عن الأستاذ تظهر هنا.</p>
@@ -473,6 +546,7 @@
 
   <!-- ============ كل البطاقات ============ -->
   <section id="cards" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">كل البطاقات</div></div>
     <div class="panel">
       <h2>كل البطاقات (تلاميذ وأساتذة)</h2>
       <div class="controls-row">
@@ -494,6 +568,7 @@
 
   <!-- ============ السجل ============ -->
   <section id="logs" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">السجل والتقارير</div></div>
     <div class="panel">
       <h2>سجل الحضور والغياب وإصدار التقارير</h2>
       <div class="controls-row">
@@ -527,6 +602,7 @@
 
   <!-- ============ Google Sheets ============ -->
   <section id="gforms" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">ربط Google Sheets</div></div>
     <div class="panel">
       <h2>ربط التطبيق بـ Google Sheets (نماذج الأقسام)</h2>
       <p class="hint">الصق رابط Web App الناتج عن نشر ملف Code.gs. بعدها يستقبل التطبيق الغيابات آلياً كل 20 ثانية ويحسب منها الحصيلة الساعية واليومية.</p>
@@ -558,39 +634,52 @@
     </div>
   </section>
 
-  <!-- ============ Wi-Fi ============ -->
-  <section id="sync" class="section">
+  <!-- ============ الأرشيف ============ -->
+  <section id="archive" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">الأرشيف والتقارير النهائية</div></div>
     <div class="panel">
-      <h2>البحث عن جهاز المدير والربط المباشر عبر شبكة Wi-Fi</h2>
-      <p class="hint">عند ربط هواتف المراقبين ولابتوب المدير بنفس نقطة الواي فاي، اضغط «بحث عن جهاز المدير» للربط بنقرة واحدة.</p>
+      <h2>التخزين على القرص الصلب</h2>
+      <p class="hint">اختر مجلداً على حاسوب المدير مرة واحدة (متصفح Chrome أو Edge). عند نهاية كل يوم يُصدَر التقرير النهائي آلياً ويُحفظ داخله: مجلد «التقارير» (ملف جاهز للطباعة وPDF) ومجلد «البيانات» (كل تسجيلات اليوم) مع نسخة احتياطية كاملة. دون اختيار مجلد، يُنزَّل الملف عند الضغط على «تخزين».</p>
       <div class="controls-row">
-        <button type="button" class="btn btn-warning" onclick="openWifiSettings()">📶 تشغيل/اختيار شبكة Wi-Fi</button>
-        <button type="button" class="btn btn-primary" onclick="discoverDirectorDevices()">📡 بحث عن جهاز المدير في الشبكة</button>
-        <button type="button" class="btn btn-success" onclick="syncNow()">🔄 مزامنة ورفع التقارير الآن</button>
-        <button type="button" class="btn btn-outline" onclick="exportSyncJson()">📦 تصدير حزمة مزامنة</button>
-        <label class="btn btn-outline" style="cursor:pointer;">
-          📥 دمج حزمة مزامنة
-          <input type="file" accept=".json" style="display:none" onchange="importSyncJson(event)" />
-        </label>
+        <button type="button" class="btn btn-primary" onclick="pickDiskFolder()">📁 اختيار مجلد الحفظ</button>
+        <button type="button" class="btn btn-warning" onclick="saveAllPending()">💾 حفظ التقارير المعلّقة على القرص</button>
+        <label>وقت إنهاء اليوم آلياً: <input type="time" id="endTimeInput" onchange="saveEndTime()" /></label>
       </div>
-      <div id="syncStatusBox" class="scan-status">
-        الحالة: <span id="activeDeviceLabel">غير مرتبط بعد</span> | السجلات المحلية: <strong id="localCount">0</strong>
+      <div class="controls-row">
+        <label>اليوم: <input type="date" id="closeDate" /></label>
+        <button type="button" class="btn btn-success" onclick="closeDayManual()">📤 إنهاء اليوم وإصدار التقرير النهائي</button>
       </div>
-      <div id="radarList" class="radar-list"></div>
+      <div class="scan-status" id="diskInfo"></div>
     </div>
-  </section>
 
-  <!-- ============ الولي ============ -->
-  <section id="parent" class="section">
     <div class="panel">
-      <h2>اطلاع الولي على سجل حضور وغياب ابنه</h2>
+      <h2>إصدار تقرير مفصل (PDF)</h2>
+      <p class="hint">اختر الفترة، ويمكن حصره في قسم أو في تلميذ واحد. التقرير يضم الحصيلة الساعية، الحصيلة حسب القسم، أسماء الغائبين والمتأخرين، ملاحظات المراقبين والسجل التفصيلي.</p>
       <div class="controls-row">
-        <input type="text" id="parentId" placeholder="المعرف مثل S-101" />
-        <input type="text" id="parentPhone" placeholder="آخر 4 أرقام من هاتف الولي" maxlength="4" />
-        <button type="button" class="btn btn-primary" onclick="showParentRecord(document.getElementById('parentId').value,false)">🔍 عرض السجل</button>
-        <button type="button" class="btn btn-accent" onclick="startParentScan()">📷 مسح بطاقة ابني بالكاميرا</button>
+        <label>من: <input type="date" id="rpFrom" /></label>
+        <label>إلى: <input type="date" id="rpTo" /></label>
+        <label>القسم: <select id="rpClass"></select></label>
+        <label>تلميذ: <input type="text" id="rpStudent" list="studentList" placeholder="الاسم أو المعرف (اختياري)" /></label>
+        <datalist id="studentList"></datalist>
       </div>
-      <div id="parentResult"></div>
+      <div class="controls-row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-accent" onclick="formReport(false)">👁️ معاينة</button>
+        <button type="button" class="btn btn-primary" onclick="formReport(true)">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>أرشيف التقارير النهائية</h2>
+      <div class="controls-row">
+        <button type="button" class="btn btn-outline" onclick="exportBackup()">📦 نسخة احتياطية كاملة</button>
+        <label class="btn btn-outline" style="cursor:pointer;">📥 استعادة نسخة<input type="file" accept=".json" style="display:none" onchange="importBackup(event)" /></label>
+      </div>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>التاريخ</th><th>أُغلق في</th><th>غياب (أسماء)</th><th>تأخر (أسماء)</th><th>نسبة الحضور</th><th>إرساليات</th><th>على القرص</th><th>إجراءات</th></tr></thead>
+          <tbody id="archiveBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>
@@ -638,6 +727,19 @@
 </div>
 
 <div id="a4Print"></div>
+<div class="modal" id="reportModal" onclick="if(event.target===this) closeReport()">
+  <div class="modal-box report-box">
+    <div class="report-bar">
+      <h3 id="reportTitle">معاينة التقرير</h3>
+      <button type="button" class="btn btn-primary" onclick="printReport()">🖨️ طباعة / حفظ PDF</button>
+      <button type="button" class="btn btn-warning" onclick="storeCurrentReport()">💾 تخزين</button>
+      <button type="button" class="btn btn-outline" onclick="closeReport()">إغلاق</button>
+    </div>
+    <iframe id="reportFrame" title="معاينة التقرير"></iframe>
+  </div>
+</div>
+<div id="toast"></div>
+
 
 <script>
   // ================= أدوات عامة =================
@@ -672,7 +774,6 @@
   let people = safeParse("mazari_people", defaultPeople);
   let logs = safeParse("mazari_logs", []);
   let subs = safeParse("mazari_subs", []);
-  let serverUrl = localStorage.getItem("mazari_server_url") || "";
   let gscriptUrl = localStorage.getItem("mazari_gscript_url") || "";
   let gAdminToken = localStorage.getItem("mazari_gtoken") || "";
   let editingOriginalId = null;
@@ -720,24 +821,23 @@
       localStorage.setItem("mazari_logs", JSON.stringify(logs));
       localStorage.setItem("mazari_subs", JSON.stringify(subs));
     } catch (e) {}
-    $("localCount").textContent = logs.length;
-    if (serverUrl) {
-      $("activeDeviceLabel").textContent = `مرتبط بجهاز المدير (${serverUrl})`;
-      $("syncDot").classList.add("online");
-      $("syncText").textContent = "متصل بشبكة المدير المحلية";
-    }
   }
 
-  function switchTab(tabId, btn) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+  function switchTab(tabId) {
+    document.querySelectorAll(".section").forEach(x => x.classList.remove("active"));
     $(tabId).classList.add("active");
-    if (btn) btn.classList.add("active");
+    document.querySelectorAll("#drawerNav button").forEach(x => x.classList.toggle("active", x.dataset.tab === tabId));
+    toggleDrawer(false);
+    if (tabId !== "scanner") stopCamera();
+    window.scrollTo(0, 0);
+    if (tabId === "home") renderHome();
+    if (tabId === "scanner") renderRecentScans();
     if (tabId === "dashboard") renderDashboard();
     if (tabId === "classes") renderClasses();
     if (tabId === "teachers") renderTeachers();
     if (tabId === "cards") { populateClassSelectors(); renderCards(); }
     if (tabId === "logs") renderLogs();
+    if (tabId === "archive") renderArchive();
     if (tabId === "gforms") { renderGformTable(); fetchFromGoogleSheet(true); }
   }
 
@@ -861,20 +961,13 @@
       const prev = sel.value;
       sel.innerHTML = cams.map((c, idx) => `<option value="${esc(c.deviceId)}">${esc(c.label || "كاميرا " + (idx + 1))}</option>`).join("");
       if (prev) sel.value = prev;
+      sel.style.display = cams.length > 1 ? "" : "none";
     } catch (e) {}
   }
 
   function processScannedCode(rawCode) {
     const code = (rawCode || "").trim().toUpperCase();
     if (!code) return;
-
-    if (window.parentScanMode) {
-      window.parentScanMode = false;
-      stopCamera();
-      switchTab('parent', $('tabParent'));
-      showParentRecord(code, true);
-      return;
-    }
 
     const nowMs = Date.now();
     if (lastScanCooldown[code] && nowMs - lastScanCooldown[code] < 2500) return;
@@ -931,14 +1024,14 @@
     statusBox.textContent = `✅ ${entry.fullName} [${entry.role} - ${entry.group}] — ${entry.status} (${entry.day} ${entry.time})`;
     $("manualCodeInput").value = "";
     renderRecentScans();
-    syncNow(true);
   }
   const tName2 = p => `${p.firstName || ""} ${p.lastName || ""}`.trim();
 
   function renderRecentScans() {
-    $("recentScansBody").innerHTML = logs.slice(0, 12).map(l => `
-      <tr><td>${esc(l.time)}</td><td><strong>${esc(l.fullName)}</strong></td><td>${esc(l.role)} - ${esc(l.group)}</td><td>${esc(l.status)}</td></tr>
+    $("recentScansBody").innerHTML = logs.filter(l => !l.gkey).slice(0, 12).map(l => `
+      <tr><td>${esc(l.time)}</td><td><strong>${esc(l.fullName)}</strong></td><td>${esc(l.role)} - ${esc(l.group)}</td><td>${esc(l.status)}${l.sent ? " ✔" : ""}</td></tr>
     `).join("");
+    renderMonitorSubs();
   }
 
   // ================= قراءة ملفات Excel =================
@@ -1517,7 +1610,7 @@
     const from = $("pdfFrom").value, to = $("pdfTo").value, sF = $("filterLogStatus").value;
     const list = logs.filter(l => (!from || l.date >= from) && (!to || l.date <= to) && (sF === "all" || l.status === sF));
     const range = (from || to) ? `من ${from || "البداية"} إلى ${to || "اليوم"}` : "كامل السجل";
-    openPdfWindow(`تقرير الحضور والغياب — ${range}`, list);
+    showReport({ from, to, title: `تقرير الحضور والغياب — ${range}` });
   }
 
   function openPdfWindow(title, rows) {
@@ -1680,111 +1773,442 @@
     btn.textContent = "⏹️ إيقاف التحديث التلقائي (نشط)";
   }
 
-  // ================= Wi-Fi =================
-  async function discoverDirectorDevices() {
-    const radarBox = $("radarList");
-    radarBox.innerHTML = `
-      <div class="radar-item">
-        <div>
-          <strong>💻 جهاز المدير المحلي (خادم Hotspot افتراضي)</strong><br />
-          <small style="color:var(--muted);">http://192.168.43.1:8080</small>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="connectDirectorDevice('http://192.168.43.1:8080')">🔗 ربط الآن</button>
-      </div>`;
+  // ================= أيقونات SVG فاخرة (بديلة للإيموجي) =================
+  const ICONS = {
+    camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    play: '<path d="M8 5v14l11-7z"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    school: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M12 10h.01"/>',
+    teacher: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',
+    idcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M15 10h3M15 13h3"/>',
+    clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    print: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    send: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+    book: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+    alert: '<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4M12 17h.01"/>',
+    pack: '<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+    archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+    home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+    back: '<path d="M9 6l6 6-6 6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  const EMOJI_ICON = {
+    "📷": "camera", "▶": "play", "⏹": "stop", "📊": "chart", "🏫": "school", "👨‍🏫": "teacher", "🪪": "idcard",
+    "📋": "clip", "📝": "file", "🖨": "print", "👁": "eye", "🔗": "link", "✏": "edit", "🗑": "trash", "➕": "plus",
+    "📥": "download", "📤": "send", "🔄": "refresh", "☁": "cloud", "⏱": "clock", "💾": "save", "📖": "book",
+    "🔍": "search", "📁": "folder", "🚫": "ban", "✅": "check", "⚠": "alert", "📦": "pack", "🗄": "archive",
+    "🔙": "back", "☰": "menu", "✖": "x"
+  };
+  const emojiAll = new RegExp("(" + Object.keys(EMOJI_ICON).join("|") + ")\\uFE0F?", "g");
+  const emojiOne = new RegExp("(" + Object.keys(EMOJI_ICON).join("|") + ")");
+  const svgIcon = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+
+  function iconize(root) {
+    const nodes = [];
+    if (root.nodeType === 3) nodes.push(root);
+    else {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let n; while ((n = w.nextNode())) nodes.push(n);
+    }
+    nodes.forEach(t => {
+      const par = t.parentNode;
+      if (!par || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(par.nodeName) || !emojiOne.test(t.nodeValue)) return;
+      const span = document.createElement("span");
+      span.innerHTML = esc(t.nodeValue).replace(emojiAll, (m, e) => svgIcon(EMOJI_ICON[e]));
+      t.replaceWith(...span.childNodes);
+    });
   }
 
-  function connectDirectorDevice(url) {
-    serverUrl = url.replace(/\/$/, "");
-    try { localStorage.setItem("mazari_server_url", serverUrl); } catch (e) {}
+  // ================= الواجهة: القائمة العمودية والرئيسية =================
+  const NAV = [
+    { id: "home", ic: "home", t: "الرئيسية", d: "" },
+    { id: "scanner", ic: "camera", t: "التسجيل بمسح الكاميرا", d: "قراءة بطاقات QR وإرسال واعتماد التسجيل" },
+    { id: "dashboard", ic: "chart", t: "الحصيلة اليومية والساعية", d: "نسب الحضور والغياب والتأخر" },
+    { id: "classes", ic: "school", t: "الأقسام", d: "قوائم التلاميذ وبطاقات الأقسام" },
+    { id: "teachers", ic: "teacher", t: "قاعدة الأساتذة", d: "الأساتذة وملاحظات المراقبين" },
+    { id: "cards", ic: "idcard", t: "كل البطاقات", d: "عرض وطباعة بطاقات التعريف" },
+    { id: "logs", ic: "clip", t: "السجل والتقارير", d: "سجل التسجيلات وتصدير Excel" },
+    { id: "archive", ic: "archive", t: "الأرشيف والتقارير النهائية", d: "تقارير نهاية اليوم والتخزين على القرص" },
+    { id: "gforms", ic: "file", t: "ربط Google Sheets", d: "استقبال إرساليات المراقبين" }
+  ];
+  function buildNav() {
+    $("drawerNav").innerHTML = NAV.map(n => `<button type="button" data-tab="${n.id}" onclick="switchTab('${n.id}')">${svgIcon(n.ic)}<span>${n.t}</span></button>`).join("");
+    $("homeGrid").innerHTML = NAV.filter(n => n.id !== "home").map(n =>
+      `<button type="button" class="home-tile" onclick="switchTab('${n.id}')"><span class="ht-ic">${svgIcon(n.ic)}</span><b>${n.t}</b><small>${n.d}</small></button>`).join("");
+  }
+  function toggleDrawer(force) {
+    const open = force === undefined ? !$("drawer").classList.contains("open") : force;
+    $("drawer").classList.toggle("open", open);
+    $("drawerOverlay").classList.toggle("open", open);
+  }
+  function goHome() { switchTab("home"); }
+
+  function renderHome() {
+    const d = todayISO(), S = subs.filter(s => s.date === d), L = logs.filter(l => l.date === d);
+    const size = sumBy(S, s => s.classSize), abs = sumBy(S, s => s.absentCount);
+    $("homeDate").textContent = `${arabicDays[new Date().getDay()]} ${d}`;
+    $("homeKpis").innerHTML = `
+      <div class="kpi accent"><span>أقسام أبلغت اليوم</span><strong>${new Set(S.map(s => s.className)).size}</strong></div>
+      <div class="kpi danger"><span>غيابات اليوم</span><strong>${abs}</strong></div>
+      <div class="kpi warning"><span>تأخرات اليوم</span><strong>${sumBy(S, s => s.lateCount)}</strong></div>
+      <div class="kpi success"><span>نسبة الحضور</span><strong>${pct(size - abs, size)}</strong></div>
+      <div class="kpi"><span>تسجيلات الكاميرا</span><strong>${L.filter(l => !l.gkey).length}</strong></div>`;
+  }
+
+  let toastT;
+  function toast(m) {
+    const t = $("toast"); t.innerHTML = esc(m); t.style.display = "block";
+    clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = "none"; }, 4800);
+  }
+
+  // ================= إرساليات المراقبين في شاشة الكاميرا =================
+  function renderMonitorSubs() {
+    const box = $("monitorSubsBody"); if (!box) return;
+    const d = $("scanDate").value || todayISO();
+    const names = (s, st, cls) => logs.filter(l => l.gkey && l.date === s.date && l.period === s.period && l.group === s.className && l.status === st)
+      .map(l => esc(l.fullName)).join("، ") || "—";
+    box.innerHTML = subs.filter(s => s.date === d).sort((a, b) => (b.timestamp || "").localeCompare(a.timestamp || "")).map(s => `<tr>
+      <td>${esc(s.timestamp)}</td><td>${esc(s.period)}</td><td><strong>${esc(s.className)}</strong></td>
+      <td>${esc(s.subject)} — ${esc(s.teacher)}</td>
+      <td class="names-red"><strong>${esc(s.absentCount)}</strong></td><td class="names-or"><strong>${esc(s.lateCount)}</strong></td>
+      <td>${esc(s.monitor)}</td><td class="names-red">${names(s, "غائب")}</td><td class="names-or">${names(s, "متأخر")}</td></tr>`).join("")
+      || `<tr><td colspan="9">لا توجد إرساليات من المراقبين لهذا التاريخ بعد.</td></tr>`;
+  }
+
+  const dayOpts = () => { const d = $("scanDate").value || todayISO(); return { from: d, to: d, title: `التقرير اليومي — ${d}` }; };
+
+  function sendSession() {
+    const date = $("scanDate").value || todayISO();
+    const mine = logs.filter(l => l.date === date && !l.gkey && !l.sent);
+    if (!mine.length && !subs.some(s => s.date === date)) return alert("لا توجد تسجيلات لإرسالها في هذا التاريخ.");
+    if (!confirm(`إرسال واعتماد ${mine.length} تسجيل بالكاميرا لتاريخ ${date}؟\nيوضع كل اسم في مكانه ضمن تقرير اليوم ويُحفظ في الأرشيف.`)) return;
+    mine.forEach(l => { l.sent = true; });
     saveState();
-    syncNow();
+    const box = $("scanStatusMsg");
+    box.className = "scan-status ok";
+    box.textContent = `✅ تم إرسال واعتماد ${mine.length} تسجيل — جارٍ إعداد التقرير وحفظه...`;
+    closeDay(date, false).then(r => {
+      box.textContent = `✅ تم اعتماد ${mine.length} تسجيل وحُفظ تقرير ${date} ${r === true ? "على القرص الصلب" : "في الأرشيف"}.`;
+      renderRecentScans();
+    });
+  }
+  function storeDay() {
+    const date = $("scanDate").value || todayISO();
+    closeDay(date, false).then(r => toast(r === true ? "تم الحفظ على القرص الصلب وأُضيف للأرشيف" : "أُضيف للأرشيف ونُزِّل الملف. اختر مجلداً من «الأرشيف» ليُحفظ آلياً."));
   }
 
-  async function syncNow(silent = false) {
-    if (!serverUrl) return;
-    try {
-      const res = await fetch(`${serverUrl}/api/sync`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ logs })
+  // ================= التقارير =================
+  const REPORT_CSS = `@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:'Amiri','Traditional Arabic',serif;font-size:13pt;color:#0f172a;margin:0;padding:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #0f3d3e;padding-bottom:8px;margin-bottom:10px}.sc{color:#0f3d3e;font-weight:700;font-size:13pt}h1{font-size:19pt;margin:2px 0;color:#0f3d3e}.sub{color:#475569}.stamp{font-size:10pt;color:#475569;text-align:left}h2{font-size:14.5pt;color:#0f3d3e;border-right:5px solid #0f3d3e;padding-right:8px;margin:16px 0 6px;break-after:avoid}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi{border:1px solid #cbd5e1;border-right:5px solid #0f3d3e;border-radius:8px;padding:6px 10px;break-inside:avoid}.kpi span{display:block;font-size:10.5pt;color:#475569}.kpi b{font-size:18pt}.kpi.g{border-right-color:#15803d}.kpi.r{border-right-color:#b91c1c}.kpi.o{border-right-color:#b45309}table{width:100%;border-collapse:collapse;font-size:11pt}th,td{border:1px solid #94a3b8;padding:3px 6px;text-align:right}th{background:#e2e8f0}tr{break-inside:avoid}thead{display:table-header-group}.empty{text-align:center;color:#64748b}.idbox{border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#f8fafc}.ft{margin-top:18px;text-align:center;font-size:10pt;color:#64748b;border-top:1px solid #cbd5e1;padding-top:6px}`;
+  const shortP = p => (String(p).match(/^[^\s(]+/) || [p])[0];
+  const trow = cells => `<tr>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
+  const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}" class="empty">لا توجد بيانات</td></tr>`}</tbody></table>`;
+
+  function buildReportHtml(o) {
+    const snap = o.snap;
+    const LG = snap ? snap.logs : logs, SB = snap ? snap.subs : subs;
+    const inR = d => (!o.from || d >= o.from) && (!o.to || d <= o.to);
+    const stud = o.studentId ? people.find(p => p.id === o.studentId) : null;
+    let L = LG.filter(l => inR(l.date)), S = SB.filter(s => inR(s.date));
+    if (o.cls) { L = L.filter(l => l.group === o.cls); S = S.filter(s => s.className === o.cls); }
+    if (stud) { L = L.filter(l => String(l.id).toUpperCase() === stud.id.toUpperCase()); S = []; }
+    const sizeOf = c => snap && snap.sizes ? (snap.sizes[c] || 0) : peopleOf(c).length;
+    const range = o.from && o.to ? (o.from === o.to ? o.from : `من ${o.from} إلى ${o.to}`) : o.from ? `من ${o.from}` : o.to ? `إلى ${o.to}` : "كامل المدة";
+    const multi = o.from !== o.to;
+    const kp = (l, v, c = "") => `<div class="kpi ${c}"><span>${l}</span><b>${v}</b></div>`;
+    const cnt = (arr, st) => arr.filter(l => l.status === st).length;
+    const po = p => PERIODS.findIndex(x => x.label === p);
+    let body = "";
+
+    if (stud) {
+      body += `<div class="idbox"><b>${esc(tName(stud))}</b> — القسم: ${esc(stud.group)} — المعرف: ${esc(stud.id)} — الولي: ${esc(stud.guardian || "-")}</div>`;
+      body += `<div class="kpis">${kp("حضور", cnt(L, "حاضر") + cnt(L, "دخول"), "g")}${kp("غياب", cnt(L, "غائب"), "r")}${kp("تأخر", cnt(L, "متأخر"), "o")}</div>`;
+    } else {
+      const size = sumBy(S, s => s.classSize), abs = sumBy(S, s => s.absentCount), late = sumBy(S, s => s.lateCount);
+      body += `<div class="kpis">${kp("إرساليات المراقبين", S.length)}${kp("أقسام مبلَّغ عنها", new Set(S.map(s => s.date + "|" + s.className)).size)}${kp("حضور (تلميذ/حصة)", size - abs, "g")}${kp("غيابات", abs, "r")}${kp("تأخرات", late, "o")}${kp("نسبة الحضور", pct(size - abs, size))}${kp("دخول بالبوابة", cnt(L, "دخول"))}${kp("خروج بالبوابة", cnt(L, "خروج"))}</div>`;
+      body += `<h2>الحصيلة الساعية</h2>` + tbl(["الحصة", "أقسام أبلغت", "مجموع التلاميذ", "حاضرون", "غائبون", "متأخرون", "نسبة الحضور"],
+        PERIODS.map(per => {
+          const ss = S.filter(s => s.period === per.label), sz = sumBy(ss, s => s.classSize), ab = sumBy(ss, s => s.absentCount);
+          return trow([esc(per.label), new Set(ss.map(s => s.className)).size, sz, sz - ab, ab, sumBy(ss, s => s.lateCount), pct(sz - ab, sz)]);
+        }));
+      const cls = [...new Set([...(snap && snap.sizes ? Object.keys(snap.sizes) : classesList), ...S.map(s => s.className)])].filter(c => !o.cls || c === o.cls);
+      body += `<h2>الحصيلة حسب القسم</h2>` + tbl(["القسم", "عدد التلاميذ", "إرساليات", "غيابات", "تأخرات", "نسبة الحضور"],
+        cls.map(c => {
+          const ss = S.filter(s => s.className === c), sz = sumBy(ss, s => s.classSize), ab = sumBy(ss, s => s.absentCount);
+          return trow([esc(c), sizeOf(c), ss.length, ab, sumBy(ss, s => s.lateCount), pct(sz - ab, sz)]);
+        }));
+      const stu = L.filter(l => l.role === "تلميذ");
+      ["غائب", "متأخر"].forEach(st => {
+        const m = new Map();
+        stu.filter(l => l.status === st).forEach(l => { if (!m.has(l.id)) m.set(l.id, { n: l.fullName, g: l.group, it: [] }); m.get(l.id).it.push(l); });
+        const arr = [...m.values()].sort((a, b) => String(a.g).localeCompare(String(b.g), "ar") || b.it.length - a.it.length);
+        body += `<h2>${st === "غائب" ? "أسماء الغائبين" : "أسماء المتأخرين"} (${arr.length})</h2>` + tbl(["القسم", "الاسم واللقب", "العدد", "التفاصيل"],
+          arr.map(x => trow([esc(x.g), esc(x.n), x.it.length, esc(x.it.map(i => (multi ? i.date + " " : "") + shortP(i.period)).join("، "))])));
       });
-      const data = await res.json();
-      if (data.ok && Array.isArray(data.logs)) {
-        logs = data.logs; saveState(); renderRecentScans();
-        if (!silent) alert(`تمت المزامنة بنجاح مع جهاز المدير. إجمالي السجلات: ${logs.length}`);
+      if (!multi && o.from) {
+        const rows = PERIODS.map(per => {
+          const done = new Set(S.filter(s => s.period === per.label).map(s => s.className));
+          if (!done.size) return null;
+          const miss = cls.filter(c => sizeOf(c) && !done.has(c));
+          return miss.length ? trow([esc(per.label), esc(miss.join("، "))]) : null;
+        }).filter(Boolean);
+        body += `<h2>الأقسام التي لم تُبلّغ</h2>` + tbl(["الحصة", "الأقسام"], rows);
       }
-    } catch (e) {
-      $("syncDot").classList.remove("online");
-      $("syncText").textContent = "أوف لاين (محفوظ بالهاتف لحين الاتصال)";
+      body += `<h2>ملاحظات المراقبين على الأساتذة</h2>` + tbl(["التاريخ", "الحصة", "القسم", "الأستاذ", "المراقب", "الملاحظة"],
+        S.filter(s => s.notes).map(s => trow([s.date, s.period, s.className, s.teacher, s.monitor, s.notes].map(esc))));
     }
+    const det = L.slice().sort((a, b) => a.date.localeCompare(b.date) || po(a.period) - po(b.period) || String(a.group).localeCompare(String(b.group), "ar"));
+    body += `<h2>السجل التفصيلي${stud ? "" : " لكل الأسماء"} (${det.length})</h2>` + tbl(["التاريخ", "اليوم", "الساعة", "الحصة", "المعرف", "الاسم", "القسم / المادة", "الحالة", "المصدر"],
+      det.map(l => trow([l.date, l.day, l.time, l.period, l.id, l.fullName, l.group, l.status, l.device || "-"].map(esc))));
+
+    return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(o.title)}</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>${REPORT_CSS}</style></head><body><div class="rh"><div><div class="sc">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div><h1>${esc(o.title)}</h1><div class="sub">${esc(range)}${o.cls ? " — القسم " + esc(o.cls) : ""}</div></div><div class="stamp">صدر بتاريخ<br>${esc(new Date().toLocaleString("ar-DZ"))}</div></div>${body}<div class="ft">إكمالية المازري — نظام الحضور والغياب بالـ QR</div></body></html>`;
   }
 
-  function exportSyncJson() {
-    const blob = new Blob([JSON.stringify({ logs, people }, null, 2)], { type: "application/json" });
+  let currentReport = null;
+  function showReport(o, opt = {}) {
+    const html = buildReportHtml(o);
+    currentReport = { o, html };
+    $("reportTitle").textContent = o.title;
+    const f = $("reportFrame");
+    f.onload = () => { if (opt.print) { opt.print = false; printReport(); } };
+    f.srcdoc = html;
+    $("reportModal").classList.add("open");
+  }
+  function printReport() {
+    const f = $("reportFrame"), w = f.contentWindow;
+    const go = () => { w.focus(); w.print(); };
+    (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 150));
+  }
+  function closeReport() { $("reportModal").classList.remove("open"); }
+
+  function formReport(print) {
+    let from = $("rpFrom").value || todayISO(), to = $("rpTo").value || from;
+    if (from > to) [from, to] = [to, from];
+    const cls = $("rpClass").value;
+    const sv = ($("rpStudent").value || "").split(" — ")[0].trim();
+    const stud = sv && people.find(p => p.id.toUpperCase() === sv.toUpperCase());
+    if (sv && !stud) return alert("لم يُعثر على تلميذ بهذا المعرف. اختر من القائمة المقترحة.");
+    showReport({ from, to, cls, studentId: stud ? stud.id : "", title: stud ? `تقرير التلميذ: ${tName(stud)}` : cls ? `تقرير القسم ${cls}` : "تقرير الحضور والغياب" }, { print });
+  }
+
+  // ================= قاعدة IndexedDB + التخزين على القرص =================
+  const idb = {
+    db: null,
+    open() { return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => { const r = indexedDB.open("mazari_db", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => { this.db = r.result; res(r.result); }; r.onerror = () => rej(r.error); }); },
+    async get(k) { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+    async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); },
+    async del(k) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+  };
+
+  let archive = safeParse("mazari_archive", []);
+  let endTime = localStorage.getItem("mazari_end_time") || "16:30";
+  let dirHandle = null;
+  const saveArchiveMeta = () => { try { localStorage.setItem("mazari_archive", JSON.stringify(archive)); } catch (e) {} };
+
+  function downloadFile(name, content, type) {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `مزامنة_المازري_${todayISO()}.json`;
-    a.click();
+    a.href = URL.createObjectURL(new Blob([content], { type: type || "application/octet-stream" }));
+    a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
-  function importSyncJson(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function (e) {
+  async function loadDirHandle() {
+    try { dirHandle = (await idb.get("dirHandle")) || null; } catch (e) {}
+    updateDiskStatus();
+  }
+  async function pickDiskFolder() {
+    if (!window.showDirectoryPicker) return alert("هذا المتصفح لا يدعم الحفظ المباشر في مجلد. استعمل Chrome أو Edge على الحاسوب، وإلا ستُنزَّل الملفات عادياً.");
+    try {
+      dirHandle = await window.showDirectoryPicker({ mode: "readwrite", id: "mazari" });
+      await idb.set("dirHandle", dirHandle);
+      toast("تم اختيار المجلد: " + dirHandle.name);
+      updateDiskStatus();
+      saveAllPending();
+    } catch (e) {}
+  }
+  async function ensureDiskPermission(interactive) {
+    if (!dirHandle) return false;
+    try {
+      let p = await dirHandle.queryPermission({ mode: "readwrite" });
+      if (p === "granted") return true;
+      if (!interactive) return false;
+      p = await dirHandle.requestPermission({ mode: "readwrite" });
+      return p === "granted";
+    } catch (e) { return false; }
+  }
+  async function writeToDisk(name, content, sub) {
+    const dir = sub ? await dirHandle.getDirectoryHandle(sub, { create: true }) : dirHandle;
+    const fh = await dir.getFileHandle(name, { create: true });
+    const w = await fh.createWritable(); await w.write(content); await w.close();
+  }
+  const fullBackup = () => ({ app: "mazari", version: 2, exportedAt: new Date().toISOString(), classesList, people, logs, subs, archive });
+
+  async function saveDayToDisk(date, interactive, data) {
+    if (!data) { try { data = await idb.get("day:" + date); } catch (e) {} }
+    if (!data) return false;
+    const html = buildReportHtml({ from: date, to: date, title: `التقرير النهائي لليوم ${date}`, snap: data });
+    if (dirHandle && await ensureDiskPermission(interactive)) {
       try {
-        const payload = JSON.parse(e.target.result);
-        const keys = new Set(logs.map(l => `${l.date}_${l.period}_${l.id}_${l.status}`));
-        let added = 0;
-        (payload.logs || []).forEach(item => {
-          const k = `${item.date}_${item.period}_${item.id}_${item.status}`;
-          if (!keys.has(k)) { logs.unshift(item); keys.add(k); added++; }
-        });
-        saveState(); renderLogs();
-        alert(`تم دمج ${added} سجل جديد بنجاح.`);
-      } catch (err) { alert("ملف غير صالح."); }
-    };
-    reader.readAsText(file);
-  }
-
-  // ================= فضاء الولي =================
-  function startParentScan() {
-    window.parentScanMode = true;
-    switchTab('scanner', document.querySelector('nav.tabs button'));
-    startCamera();
-  }
-
-  function showParentRecord(id, viaScan) {
-    const box = $("parentResult");
-    const code = (id || "").trim().toUpperCase();
-    const p = people.find(x => x.id.toUpperCase() === code && x.role === "تلميذ");
-    if (!p) { box.innerHTML = `<div class="scan-status dup">لم يتم العثور على تلميذ بهذا المعرف.</div>`; return; }
-    if (!viaScan) {
-      const phone = String(p.guardian || "").replace(/\D/g, "");
-      const given = ($("parentPhone").value || "").replace(/\D/g, "");
-      if (given.length < 4 || !phone.endsWith(given)) {
-        box.innerHTML = `<div class="scan-status dup">رقم التحقق غير صحيح.</div>`;
-        return;
-      }
+        await writeToDisk(`تقرير_${date}.html`, html, "التقارير");
+        await writeToDisk(`بيانات_${date}.json`, JSON.stringify(data), "البيانات");
+        await writeToDisk("نسخة_احتياطية_كاملة.json", JSON.stringify(fullBackup()), null);
+        const m = archive.find(a => a.date === date); if (m) { m.disk = true; saveArchiveMeta(); }
+        updateDiskStatus();
+        return true;
+      } catch (e) {}
     }
-    const hist = logs.filter(l => l.id.toUpperCase() === p.id.toUpperCase());
-    const cnt = s => hist.filter(l => l.status === s).length;
-    box.innerHTML = `
-      <div class="grid-4">
-        <div class="kpi"><span>التلميذ</span><strong style="font-size:1.1rem">${esc(p.firstName)} ${esc(p.lastName)}</strong><span>${esc(p.group)}</span></div>
-        <div class="kpi success"><span>الحضور</span><strong>${cnt("حاضر") + cnt("دخول")}</strong></div>
-        <div class="kpi danger"><span>الغياب</span><strong>${cnt("غائب")}</strong></div>
-        <div class="kpi warning"><span>التأخر</span><strong>${cnt("متأخر")}</strong></div>
-      </div>
-      <div style="overflow:auto"><table>
-        <thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>الحصة</th><th>الحالة</th></tr></thead>
-        <tbody>${hist.map(l => `<tr><td>${esc(l.day)}</td><td>${esc(l.date)}</td><td>${esc(l.time)}</td><td>${esc(l.period)}</td><td>${esc(l.status)}</td></tr>`).join("") || `<tr><td colspan="5">لا توجد سجلات.</td></tr>`}</tbody>
-      </table></div>`;
+    if (interactive) {
+      downloadFile(`تقرير_${date}.html`, html, "text/html;charset=utf-8");
+      downloadFile(`بيانات_${date}.json`, JSON.stringify(data), "application/json");
+      return "download";
+    }
+    return false;
+  }
+  async function saveAllPending() {
+    if (!dirHandle) return toast("اختر مجلد الحفظ أولاً.");
+    let n = 0;
+    for (const a of archive.filter(a => !a.disk)) { if (await saveDayToDisk(a.date, true) === true) n++; }
+    toast(n ? `تم حفظ ${n} تقرير على القرص الصلب` : "لا توجد تقارير معلّقة (أو لم يُمنح الإذن).");
+    renderArchive();
+  }
+  async function storeCurrentReport() {
+    if (!currentReport) return;
+    const name = `تقرير_${(currentReport.o.title || "").replace(/[\\/:*?"<>|]/g, "-").slice(0, 60)}.html`;
+    if (dirHandle && await ensureDiskPermission(true)) {
+      try { await writeToDisk(name, currentReport.html, "التقارير"); return toast("تم الحفظ على القرص: " + name); } catch (e) {}
+    }
+    downloadFile(name, currentReport.html, "text/html;charset=utf-8");
+  }
+  async function updateDiskStatus() {
+    let t = "التخزين: لم يُحدَّد مجلد", on = false, info = "لم يُحدَّد مجلد للحفظ على القرص. اضغط «اختيار مجلد الحفظ».";
+    if (dirHandle) {
+      on = await ensureDiskPermission(false);
+      t = on ? `التخزين: ${dirHandle.name}` : `التخزين: ${dirHandle.name} (بانتظار الإذن)`;
+      info = on ? `يُحفظ كل شيء في المجلد «${dirHandle.name}».` : `المجلد «${dirHandle.name}» محدد لكن المتصفح يطلب إذناً جديداً: اضغط «حفظ التقارير المعلّقة» لمنحه.`;
+    }
+    const pending = archive.filter(a => !a.disk).length;
+    $("diskText").textContent = t;
+    $("diskDot").className = "dot" + (on ? " online" : "");
+    const box = $("diskInfo");
+    if (box) { box.className = "scan-status" + (on ? " ok" : ""); box.textContent = `${info} تقارير غير محفوظة على القرص: ${pending}.`; }
   }
 
-  function openWifiSettings() {
-    const ua = navigator.userAgent;
-    if (/Android/i.test(ua)) location.href = "intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
-    else if (/Windows/i.test(ua)) location.href = "ms-settings:network-wifi";
-    else alert("افتح إعدادات Wi-Fi في جهازك يدوياً ثم اختر الشبكة، وعد هنا واضغط «بحث عن جهاز المدير».");
+  // ================= إنهاء اليوم والأرشيف =================
+  async function closeDay(date, auto) {
+    const L = logs.filter(l => l.date === date), S = subs.filter(s => s.date === date);
+    const sizes = {}; classesList.forEach(c => { sizes[c] = peopleOf(c).length; });
+    const data = { date, logs: L, subs: S, sizes };
+    const nm = st => L.filter(l => l.status === st && l.role === "تلميذ").length;
+    const size = sumBy(S, s => s.classSize), abs = sumBy(S, s => s.absentCount);
+    const meta = { date, closedAt: new Date().toISOString(), auto: !!auto, disk: false,
+      stats: { absNames: nm("غائب"), lateNames: nm("متأخر"), rate: pct(size - abs, size), subs: S.length, classes: new Set(S.map(s => s.className)).size, records: L.length } };
+    const i = archive.findIndex(a => a.date === date);
+    if (i >= 0) archive[i] = meta; else archive.push(meta);
+    archive.sort((a, b) => b.date.localeCompare(a.date));
+    saveArchiveMeta();
+    try { await idb.set("day:" + date, data); } catch (e) {}
+    const r = await saveDayToDisk(date, !auto, data);
+    updateDiskStatus();
+    if ($("archive").classList.contains("active")) renderArchive();
+    return r;
+  }
+  function closeDayManual() {
+    const d = $("closeDate").value || todayISO();
+    if (!confirm(`إنهاء يوم ${d} وإصدار تقريره النهائي (غياب، تأخر، تلاميذ، أقسام) وحفظه؟`)) return;
+    closeDay(d, false).then(r => toast(r === true ? `تم إصدار تقرير ${d} وحفظه على القرص` : `تم إصدار تقرير ${d} وأُضيف للأرشيف`));
+  }
+  function saveEndTime() { endTime = $("endTimeInput").value || "16:30"; try { localStorage.setItem("mazari_end_time", endTime); } catch (e) {} toast("وقت الإنهاء الآلي: " + endTime); }
+
+  let dayBusy = false;
+  async function autoDayCheck() {
+    if (dayBusy) return; dayBusy = true;
+    try {
+      const n = new Date(), hhmm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"), today = todayISO();
+      const dates = [...new Set([...logs.map(l => l.date), ...subs.map(s => s.date)])]
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && (d < today || (d === today && hhmm >= endTime)) && !archive.some(a => a.date === d));
+      for (const d of dates) { await closeDay(d, true); toast(`أُنهي يوم ${d} آلياً وأُصدر تقريره النهائي`); }
+    } finally { dayBusy = false; }
+  }
+
+  async function previewDay(date, print) {
+    let data = null; try { data = await idb.get("day:" + date); } catch (e) {}
+    if (!data) return alert("بيانات هذا اليوم غير متوفرة في الأرشيف.");
+    showReport({ from: date, to: date, title: `التقرير النهائي لليوم ${date}`, snap: data }, { print });
+  }
+  async function saveDayBtn(date) {
+    const r = await saveDayToDisk(date, true);
+    toast(r === true ? "تم الحفظ على القرص الصلب" : r === "download" ? "نُزِّل الملف (لا يوجد مجلد محدد)" : "تعذر الحفظ: بيانات اليوم غير متوفرة.");
+    renderArchive();
+  }
+  async function delDay(date) {
+    if (!confirm(`حذف تقرير يوم ${date} من الأرشيف؟ (الملفات المحفوظة على القرص لا تُحذف)`)) return;
+    archive = archive.filter(a => a.date !== date); saveArchiveMeta();
+    try { await idb.del("day:" + date); } catch (e) {}
+    renderArchive(); updateDiskStatus();
+  }
+  function renderArchive() {
+    updateDiskStatus();
+    $("endTimeInput").value = endTime;
+    if (!$("closeDate").value) $("closeDate").value = todayISO();
+    const sel = $("rpClass"), keep = sel.value;
+    sel.innerHTML = `<option value="">كل الأقسام</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    sel.value = keep;
+    $("studentList").innerHTML = people.filter(p => p.role === "تلميذ").map(p => `<option value="${esc(p.id)} — ${esc(tName(p))}"></option>`).join("");
+    $("archiveBody").innerHTML = archive.map(a => `<tr>
+      <td><strong>${esc(a.date)}</strong></td><td>${esc(new Date(a.closedAt).toLocaleString("ar-DZ"))}${a.auto ? " (آلي)" : ""}</td>
+      <td class="names-red"><strong>${a.stats.absNames}</strong></td><td class="names-or"><strong>${a.stats.lateNames}</strong></td>
+      <td>${esc(a.stats.rate)}</td><td>${a.stats.subs}</td>
+      <td><span class="status-badge ${a.disk ? "status-active" : "status-stopped"}">${a.disk ? "محفوظ" : "غير محفوظ"}</span></td>
+      <td>
+        <button type="button" class="btn btn-accent" style="padding:4px 10px" title="معاينة" onclick="previewDay(${ja(a.date)})">👁️</button>
+        <button type="button" class="btn btn-primary" style="padding:4px 10px" title="طباعة / PDF" onclick="previewDay(${ja(a.date)}, true)">🖨️</button>
+        <button type="button" class="btn btn-warning" style="padding:4px 10px" title="تخزين على القرص" onclick="saveDayBtn(${ja(a.date)})">💾</button>
+        <button type="button" class="btn btn-danger" style="padding:4px 10px" title="حذف" onclick="delDay(${ja(a.date)})">🗑️</button>
+      </td></tr>`).join("") || `<tr><td colspan="8">لا توجد تقارير مؤرشفة بعد. تُنشأ آلياً عند نهاية كل يوم أو بالضغط على «إنهاء اليوم».</td></tr>`;
+  }
+
+  function exportBackup() { downloadFile(`نسخة_احتياطية_المازري_${todayISO()}.json`, JSON.stringify(fullBackup()), "application/json"); }
+  function importBackup(ev) {
+    const f = ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = e => {
+      try {
+        const d = JSON.parse(e.target.result);
+        if (!d || d.app !== "mazari") throw new Error("bad");
+        if (!confirm("سيتم استبدال البيانات الحالية بمحتوى النسخة الاحتياطية. المتابعة؟")) return;
+        classesList = d.classesList || classesList; people = d.people || people; logs = d.logs || logs; subs = d.subs || subs; archive = d.archive || archive;
+        saveArchiveMeta(); saveState(); location.reload();
+      } catch (err) { alert("ملف نسخة احتياطية غير صالح."); }
+      ev.target.value = "";
+    };
+    r.readAsText(f);
+  }
+
+  function initNew() {
+    buildNav(); renderHome(); renderMonitorSubs();
+    iconize(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) iconize(n); })))
+      .observe(document.body, { childList: true, subtree: true });
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    loadDirHandle();
+    setTimeout(autoDayCheck, 1500);
+    setInterval(autoDayCheck, 60000);
   }
 
   // ================= تشغيل أولي =================
@@ -1794,6 +2218,7 @@
   renderClasses();
   renderRecentScans();
   if (gscriptUrl) toggleAutoPoll();
+  initNew();
 </script>
 </body>
 </html>
