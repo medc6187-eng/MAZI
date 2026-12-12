@@ -458,6 +458,7 @@
         <button type="button" class="btn btn-warning" onclick="endSession()">🔄 إنهاء الجلسة وبدء جلسة جديدة</button>
         <button type="button" class="btn btn-danger" onclick="resetSession()">🗑️ تصفير وإعادة الإدخال</button>
         <label><input type="checkbox" id="autoSess" checked /> تبديل الحصة وتصفير القائمة آلياً عند تغيّر الساعة</label>
+        <button type="button" class="btn btn-accent" onclick="openNoteModal('comp')">📝 ساعة تعويضية / ملاحظة</button>
         <span class="status-badge status-active" id="sessInfo"></span>
       </div>
 
@@ -716,6 +717,22 @@
       </div>
     </div>
     <div class="panel">
+      <h2>السجل اليومي لكل قسم (تلاميذ وأساتذة)</h2>
+      <p class="hint">يعرض لكل قسم وكل حصة: المادة والأستاذ، أسماء الغائبين والمتأخرين، غياب الأساتذة، والملاحظات والساعات التعويضية. اختر التاريخ والقسم والحصة أو ابحث باسم.</p>
+      <div class="controls-row">
+        <label>التاريخ: <input type="date" id="dyDate" onchange="dyRender(true)" /></label>
+        <label>القسم: <select id="dyClass" onchange="dyRender(true)"></select></label>
+        <label>الحصة: <select id="dyPeriod" onchange="dyRender(true)"></select></label>
+        <input type="text" id="dyQ" placeholder="بحث باسم تلميذ أو أستاذ..." oninput="dyDebounced()" style="flex:1 1 220px" />
+      </div>
+      <div class="controls-row">
+        <button type="button" class="btn btn-accent" onclick="dyReport(0)">👁️ معاينة</button>
+        <button type="button" class="btn btn-primary" onclick="dyReport(1)">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn btn-warning" onclick="openNoteModal('comp')">📝 ساعة تعويضية / ملاحظة</button>
+      </div>
+      <div id="dyOut" style="overflow:auto;"></div>
+    </div>
+    <div class="panel">
       <h2>سجل الغياب والتأخر للفصل أو السنة</h2>
       <p class="hint">يُجمَّع من التقارير اليومية المؤرشفة تلقائياً: لكل قسم جدول بكل تلميذ مع الحصيلة الشهرية والمجموع، ثم الأساتذة والموظفون والعمال. جاهز للطباعة بدل البحث اليدوي.</p>
       <div class="controls-row">
@@ -750,6 +767,18 @@
         <label>القفل التلقائي بعد (دقائق): <input type="number" id="secIdle" min="1" max="120" style="width:90px" /></label>
         <button type="button" class="btn btn-primary" onclick="saveSecurity()">💾 حفظ إعدادات الأمان</button>
         <button type="button" class="btn btn-danger" onclick="lockApp()">🔒 قفل الآن</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>الساعات والحصص</h2>
+      <p class="hint">تُرتَّب آلياً حسب وقت البداية. أضف ساعة جديدة أو عدّل الأوقات ثم «حفظ». تغيير اسم حصة أو وقتها يسري على التسجيلات الجديدة فقط، وتبقى القديمة بتسمياتها. الساعة التعويضية تُضاف من زر «ساعة تعويضية» وتخص يوماً واحداً.</p>
+      <div style="overflow:auto;"><table><thead><tr><th>الاسم</th><th>من</th><th>إلى</th><th>النوع</th><th></th></tr></thead><tbody id="perBody"></tbody></table></div>
+      <div class="controls-row" style="margin-top:10px;margin-bottom:0;">
+        <button type="button" class="btn btn-accent" onclick="perAdd()">➕ إضافة ساعة</button>
+        <button type="button" class="btn btn-warning" onclick="openNoteModal('comp')">➕ إضافة ساعة تعويضية</button>
+        <button type="button" class="btn btn-success" onclick="perSave()">💾 حفظ الحصص</button>
+        <button type="button" class="btn btn-outline" onclick="perReset()">🔄 الحصص الافتراضية</button>
+        <button type="button" class="btn btn-outline" onclick="pushPeriods(false)">📤 رفعها إلى الخادم</button>
       </div>
     </div>
     <div class="panel">
@@ -857,6 +886,24 @@
   </div>
 </div>
 <div id="toast"></div>
+<div class="modal" id="noteModal" onclick="if(event.target===this) closeNote()">
+  <div class="modal-box">
+    <h2 style="border:0;margin-bottom:10px;">ملاحظة / ساعة تعويضية / غياب أستاذ</h2>
+    <div class="form-grid">
+      <label>النوع: <select id="ntType" onchange="ntToggle()"><option value="note">ملاحظة عامة</option><option value="tabs">غياب أستاذ</option><option value="tlate">تأخر أستاذ</option><option value="comp">ساعة تعويضية</option></select></label>
+      <label>التاريخ: <input type="date" id="ntDate" /></label>
+      <label id="ntPerWrap">الحصة: <select id="ntPeriod"></select></label>
+      <label id="ntTimeWrap" style="display:none;">من / إلى: <span style="display:flex;gap:6px;"><input type="time" id="ntStart" /><input type="time" id="ntEnd" /></span></label>
+      <label>القسم (اختياري): <select id="ntClass"></select></label>
+      <label>الأستاذ: <input type="text" id="ntTeacher" list="teacherList" placeholder="اختر أو اكتب الاسم" /><datalist id="teacherList"></datalist></label>
+      <label style="grid-column: span 2;">الملاحظة: <textarea id="ntText" rows="3" style="font-family:inherit;padding:8px;border:1px solid var(--border);border-radius:10px;" placeholder="مثال: ساعة تعويضية للأستاذ ... عن حصة غابها يوم ..."></textarea></label>
+    </div>
+    <div class="controls-row" style="margin-bottom:0;">
+      <button type="button" class="btn btn-success" onclick="saveNote()">💾 حفظ</button>
+      <button type="button" class="btn btn-outline" onclick="closeNote()">إلغاء</button>
+    </div>
+  </div>
+</div>
 <div id="lockScreen"><div class="lock-box">
   <div class="lock-ic">🔒</div>
   <h2 id="lockTitle" style="border:0;margin:0;color:var(--primary)">التطبيق مقفل</h2>
@@ -877,14 +924,12 @@
   const ja = s => esc(JSON.stringify(String(s)));   // قيمة آمنة داخل onclick
   const cleanId = s => String(s || "").trim().replace(/[^\w\u0600-\u06FF\-.]/g, "");
 
-  const PERIODS = [
-    { label: "ص1 (08:00 - 09:00)", start: "08:00", end: "09:00" },
-    { label: "ص2 (09:00 - 10:00)", start: "09:00", end: "10:00" },
-    { label: "ص3 (10:00 - 11:00)", start: "10:00", end: "11:00" },
-    { label: "ص4 (11:00 - 12:00)", start: "11:00", end: "12:00" },
-    { label: "م1 (14:00 - 15:00)", start: "14:00", end: "15:00" },
-    { label: "م2 (15:00 - 16:00)", start: "15:00", end: "16:00" }
+  const mkP = (name, start, end, x = {}) => ({ name, start, end, label: `${name} (${start} - ${end})`, ...x });
+  const DEFAULT_PERIODS = [
+    mkP("ص1", "08:00", "09:00"), mkP("ص2", "09:00", "10:00"), mkP("ص3", "10:00", "11:00"), mkP("ص4", "11:00", "12:00"),
+    mkP("م1", "13:30", "14:30"), mkP("م2", "14:30", "15:30"), mkP("م3", "15:30", "16:30")
   ];
+  let PERIODS = (() => { const sp = safeParse("mazari_periods", null); return Array.isArray(sp) && sp.length ? sp : DEFAULT_PERIODS.map(p => ({ ...p })); })();
 
   const defaultClasses = ["1AM-1", "1AM-2", "2AM-1", "3AM-1", "4AM-1"];
   const defaultPeople = [
@@ -1164,7 +1209,7 @@
   const tName2 = p => `${p.firstName || ""} ${p.lastName || ""}`.trim();
 
   function renderRecentScans() {
-    const mine = logs.filter(l => !l.gkey && (l.ts || 0) >= sessionStart);
+    const mine = logs.filter(l => !l.gkey && l.status !== "ملاحظة" && (l.ts || 0) >= sessionStart);
     $("recentScansBody").innerHTML = mine.slice(0, 12).map(l => `
       <tr><td>${esc(l.time)}</td><td><strong>${esc(l.fullName)}</strong></td><td>${esc(l.role)} - ${esc(l.group)}</td><td>${esc(l.status)}${l.sent ? " ✔" : ""}</td></tr>
     `).join("");
@@ -1685,7 +1730,7 @@
 
     // الحصيلة الساعية
     let tot = { rep: 0, size: 0, abs: 0, late: 0 };
-    let hrows = PERIODS.map(per => {
+    let hrows = periodLabelsFor(tLogs, dSubs).map(lab => { const per = { label: lab };
       const ss = dSubs.filter(s => s.period === per.label);
       const size = sumBy(ss, s => s.classSize), abs = sumBy(ss, s => s.absentCount), late = sumBy(ss, s => s.lateCount);
       tot.rep += new Set(ss.map(s => s.className)).size; tot.size += size; tot.abs += abs; tot.late += late;
@@ -2092,7 +2137,7 @@
       const size = sumBy(S, s => s.classSize), abs = sumBy(S, s => s.absentCount), late = sumBy(S, s => s.lateCount);
       body += `<div class="kpis">${kp("إرساليات المراقبين", S.length)}${kp("أقسام مبلَّغ عنها", new Set(S.map(s => s.date + "|" + s.className)).size)}${kp("حضور (تلميذ/حصة)", size - abs, "g")}${kp("غيابات", abs, "r")}${kp("تأخرات", late, "o")}${kp("نسبة الحضور", pct(size - abs, size))}${kp("دخول بالبوابة", cnt(L, "دخول"))}${kp("خروج بالبوابة", cnt(L, "خروج"))}</div>`;
       body += `<h2>الحصيلة الساعية</h2>` + tbl(["الحصة", "أقسام أبلغت", "مجموع التلاميذ", "حاضرون", "غائبون", "متأخرون", "نسبة الحضور"],
-        PERIODS.map(per => {
+        periodLabelsFor(L, S).map(lab => { const per = { label: lab };
           const ss = S.filter(s => s.period === per.label), sz = sumBy(ss, s => s.classSize), ab = sumBy(ss, s => s.absentCount);
           return trow([esc(per.label), new Set(ss.map(s => s.className)).size, sz, sz - ab, ab, sumBy(ss, s => s.lateCount), pct(sz - ab, sz)]);
         }));
@@ -2103,7 +2148,7 @@
           return trow([esc(c), sizeOf(c), ss.length, ab, sumBy(ss, s => s.lateCount), pct(sz - ab, sz)]);
         }));
       const stu = L.filter(l => l.role === "تلميذ");
-      ["غائب", "متأخر"].forEach(st => {
+      (o.from && o.from === o.to ? [] : ["غائب", "متأخر"]).forEach(st => {
         const m = new Map();
         stu.filter(l => l.status === st).forEach(l => { if (!m.has(l.id)) m.set(l.id, { n: l.fullName, g: l.group, it: [] }); m.get(l.id).it.push(l); });
         const arr = [...m.values()].sort((a, b) => String(a.g).localeCompare(String(b.g), "ar") || b.it.length - a.it.length);
@@ -2111,7 +2156,7 @@
           arr.map(x => trow([esc(x.g), esc(x.n), x.it.length, esc(x.it.map(i => (multi ? i.date + " " : "") + shortP(i.period)).join("، "))])));
       });
       if (!multi && o.from) {
-        const rows = PERIODS.map(per => {
+        const rows = periodLabelsFor(L, S).map(lab => { const per = { label: lab };
           const done = new Set(S.filter(s => s.period === per.label).map(s => s.className));
           if (!done.size) return null;
           const miss = cls.filter(c => sizeOf(c) && !done.has(c));
@@ -2119,16 +2164,17 @@
         }).filter(Boolean);
         body += `<h2>الأقسام التي لم تُبلّغ</h2>` + tbl(["الحصة", "الأقسام"], rows);
       }
+      if (o.from && o.from === o.to) body += buildDailyBody(o.from, o.cls, "", "", L, S);
       const sm = new Map();
-      L.filter(l => l.role !== "تلميذ").forEach(l => { if (!sm.has(l.id)) sm.set(l.id, { n: l.fullName, r: l.role, g: l.group, it: [] }); sm.get(l.id).it.push(l); });
+      L.filter(l => l.role !== "تلميذ" && l.role !== "ملاحظة").forEach(l => { if (!sm.has(l.id)) sm.set(l.id, { n: l.fullName, r: l.role, g: l.group, it: [] }); sm.get(l.id).it.push(l); });
       body += `<h2>الأساتذة والموظفون والعمال (${sm.size})</h2>` + tbl(["الصفة", "الاسم", "المهمة / المادة", "التسجيلات"],
         [...sm.values()].map(x => trow([esc(x.r), esc(x.n), esc(x.g), esc(x.it.slice().reverse().map(i => `${i.status} ${i.time}${i.period && i.period !== "بوابة" ? " (" + shortP(i.period) + ")" : ""}`).join("، "))])));
       body += `<h2>ملاحظات المراقبين على الأساتذة</h2>` + tbl(["التاريخ", "الحصة", "القسم", "الأستاذ", "المراقب", "الملاحظة"],
         S.filter(s => s.notes).map(s => trow([s.date, s.period, s.className, s.teacher, s.monitor, s.notes].map(esc))));
     }
     const det = L.slice().sort((a, b) => a.date.localeCompare(b.date) || po(a.period) - po(b.period) || String(a.group).localeCompare(String(b.group), "ar"));
-    body += `<h2>السجل التفصيلي${stud ? "" : " لكل الأسماء"} (${det.length})</h2>` + tbl(["التاريخ", "اليوم", "الساعة", "الحصة", "المعرف", "الاسم", "القسم / المادة", "الحالة", "المصدر"],
-      det.map(l => trow([l.date, l.day, l.time, l.period, l.id, l.fullName, l.group, l.status, l.device || "-"].map(esc))));
+    body += `<h2>السجل التفصيلي${stud ? "" : " لكل الأسماء"} (${det.length})</h2>` + tbl(["التاريخ", "اليوم", "الساعة", "الحصة", "المعرف", "الاسم", "القسم / المادة", "الحالة", "المصدر", "ملاحظة"],
+      det.map(l => trow([l.date, l.day, l.time, l.period, l.id, l.fullName, l.group, l.status, l.device || "-", l.note || ""].map(esc))));
 
     return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(o.title)}</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>${REPORT_CSS}</style></head><body><div class="rh"><div><div class="sc">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div><h1>${esc(o.title)}</h1><div class="sub">${esc(range)}${o.cls ? " — القسم " + esc(o.cls) : ""}</div></div><div class="stamp">صدر بتاريخ<br>${esc(new Date().toLocaleString("ar-DZ"))}</div></div>${body}<div class="ft">إكمالية المازري — نظام الحضور والغياب بالـ QR</div></body></html>`;
   }
@@ -2171,7 +2217,7 @@
   };
 
   let archive = safeParse("mazari_archive", []);
-  let endTime = localStorage.getItem("mazari_end_time") || "16:30";
+  let endTime = localStorage.getItem("mazari_end_time") || "17:00";
   let dirHandle = null;
   const saveArchiveMeta = () => { try { localStorage.setItem("mazari_archive", JSON.stringify(archive)); } catch (e) {} };
 
@@ -2287,7 +2333,7 @@
     if (!confirm(`إنهاء يوم ${d} وإصدار تقريره النهائي (غياب، تأخر، تلاميذ، أقسام) وحفظه؟`)) return;
     closeDay(d, false).then(r => toast(r === true ? `تم إصدار تقرير ${d} وحفظه على القرص` : `تم إصدار تقرير ${d} وأُضيف للأرشيف`));
   }
-  function saveEndTime() { endTime = $("endTimeInput").value || "16:30"; try { localStorage.setItem("mazari_end_time", endTime); } catch (e) {} toast("وقت الإنهاء الآلي: " + endTime); }
+  function saveEndTime() { endTime = $("endTimeInput").value || "17:00"; try { localStorage.setItem("mazari_end_time", endTime); } catch (e) {} toast("وقت الإنهاء الآلي: " + endTime); }
 
   let dayBusy = false;
   async function autoDayCheck() {
@@ -2320,6 +2366,7 @@
   function renderArchive() {
     updateDiskStatus();
     $("endTimeInput").value = endTime;
+    renderPeriods();
     if ($("secIdle")) $("secIdle").value = (SEC && SEC.idle) || 10;
     if (!$("closeDate").value) $("closeDate").value = todayISO();
     const sel = $("rpClass"), keep = sel.value;
@@ -2357,7 +2404,7 @@
   }
 
   function initNew() {
-    buildNav(); renderHome(); renderMonitorSubs();
+    buildNav(); renderHome(); renderMonitorSubs(); applyPeriods();
     iconize(document.body);
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) iconize(n); })))
       .observe(document.body, { childList: true, subtree: true });
@@ -2503,7 +2550,7 @@
     if (!SEC || !SEC_OPEN) return;
     await secPersistNow();
     stopCamera();
-    ["previewModal", "editModal", "reportModal"].forEach(id => $(id).classList.remove("open"));
+    ["previewModal", "editModal", "reportModal", "noteModal"].forEach(id => $(id).classList.remove("open"));
     $("a4Print").innerHTML = ""; $("reportFrame").srcdoc = ""; $("previewContainer").innerHTML = "";
     SEC_OPEN = false; DEK = null; ROLE = "dir"; currentReport = null;
     classesList = []; people = []; logs = []; subs = []; gAdminToken = ""; $("gtokenInput").value = ""; $("codesBody").innerHTML = ""; $("rgBody").innerHTML = ""; HIST = null; HIDX = {};
@@ -2574,7 +2621,7 @@
   const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   function curPeriodIdx() {
     const n = new Date(), m = n.getHours() * 60 + n.getMinutes();
-    return PERIODS.findIndex(p => { const [sh, sm] = p.start.split(":").map(Number), [eh, em] = p.end.split(":").map(Number); return m >= sh * 60 + sm && m < eh * 60 + em; });
+    return PERIODS.findIndex(p => (!p.date || p.date === todayISO()) && (() => { const [sh, sm] = p.start.split(":").map(Number), [eh, em] = p.end.split(":").map(Number); return m >= sh * 60 + sm && m < eh * 60 + em; })());
   }
   function startSession() {
     sessionStart = Date.now();
@@ -2724,6 +2771,9 @@
     sel.innerHTML = `<option value="">كل الأقسام</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
     sel.value = keep;
     if (!$("rgFrom").value) setTerm(0);
+    if (!$("dyDate").value) $("dyDate").value = todayISO();
+    const dc = $("dyClass"), dk = dc.value; dc.innerHTML = `<option value="">كل الأقسام</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); dc.value = dk;
+    applyPeriods(); dyRender(true);
     await loadHist(true); rgSearch();
   }
   let rgT;
@@ -2791,6 +2841,170 @@
     const leaks = people.filter(p => clean.includes(`"${p.id}"`) || (String(p.guardian || "").replace(/\D/g, "").length >= 8 && clean.includes(String(p.guardian).replace(/\D/g, ""))));
     downloadFile("index.html", clean, "text/html;charset=utf-8");
     toast(leaks.length ? `⚠️ وُجد ${leaks.length} أثر لبيانات داخل الملف، راجعه قبل النشر` : "تم: النسخة لا تحوي أي بيانات. ارفعها إلى GitHub باسم index.html");
+  }
+
+  // ================= الحصص (الساعات) القابلة للتعديل =================
+  const sortPeriods = () => PERIODS.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+  const savePeriodsStore = () => { try { localStorage.setItem("mazari_periods", JSON.stringify(PERIODS)); } catch (e) {} };
+  const visiblePeriods = () => { const t = todayISO(); return PERIODS.filter(p => !p.date || p.date >= t); };
+  function applyPeriods() {
+    const opt = visiblePeriods().map(p => `<option value="${esc(p.label)}">${esc(p.label)}${p.comp ? " — تعويضية" : ""}</option>`).join("");
+    ["scanPeriod", "dashPeriod", "dyPeriod", "ntPeriod"].forEach(id => {
+      const el = $(id); if (!el) return;
+      const keep = el.value;
+      el.innerHTML = (id === "dyPeriod" ? '<option value="">كل الحصص</option>' : "") + opt;
+      if (keep && [...el.options].some(o => o.value === keep)) el.value = keep;
+    });
+    const i = curPeriodIdx();
+    if (i >= 0) { $("scanPeriod").value = PERIODS[i].label; $("dashPeriod").value = PERIODS[i].label; }
+  }
+  async function pushPeriods(silent) {
+    try {
+      const t = todayISO();
+      await gsPost({ action: "periods", periods: PERIODS.filter(p => !p.date || p.date >= t).map(p => ({ label: p.label, start: p.start, end: p.end, date: p.date || "", comp: !!p.comp })) });
+      if (!silent) toast("رُفعت الحصص إلى الخادم");
+    } catch (e) { if (!silent) toast("تعذر رفع الحصص: " + (e.message || e)); }
+  }
+  let perDraft = null;
+  function renderPeriods() {
+    if (!perDraft) perDraft = PERIODS.map(p => ({ ...p }));
+    $("perBody").innerHTML = perDraft.map((p, i) => `<tr>
+      <td><input type="text" value="${esc(p.name)}" oninput="perEdit(${i},'name',this.value)" style="width:120px" /></td>
+      <td><input type="time" value="${esc(p.start)}" onchange="perEdit(${i},'start',this.value)" /></td>
+      <td><input type="time" value="${esc(p.end)}" onchange="perEdit(${i},'end',this.value)" /></td>
+      <td>${p.comp ? `<span class="status-badge status-stopped">تعويضية ${esc(p.date || "")}</span>` : "عادية"}</td>
+      <td><button type="button" class="btn btn-danger" style="padding:4px 10px" onclick="perDel(${i})">🗑️</button></td></tr>`).join("");
+  }
+  const perEdit = (i, f, v) => { perDraft[i][f] = v; };
+  function perDel(i) { if (!confirm("حذف هذه الحصة؟ التسجيلات القديمة تبقى محفوظة.")) return; perDraft.splice(i, 1); renderPeriods(); }
+  function perAdd() {
+    const last = perDraft.length ? perDraft[perDraft.length - 1] : { end: "08:00" };
+    const [h, m] = last.end.split(":").map(Number);
+    perDraft.push({ name: "حصة", start: last.end, end: `${String(Math.min(h + 1, 23)).padStart(2, "0")}:${String(m).padStart(2, "0")}`, comp: false });
+    renderPeriods();
+  }
+  function perSave() {
+    const out = [], seen = new Set();
+    for (const p of perDraft) {
+      const name = String(p.name || "").trim();
+      if (!name || !/^\d\d:\d\d$/.test(p.start) || !/^\d\d:\d\d$/.test(p.end) || p.start >= p.end) return alert("تأكد من اسم كل حصة ومن أن وقت النهاية بعد وقت البداية.");
+      const label = `${name} (${p.start} - ${p.end})`;
+      if (seen.has(label)) return alert("توجد حصتان متطابقتان: " + label);
+      seen.add(label); out.push({ ...p, name, label });
+    }
+    if (!out.length) return alert("يجب أن تبقى حصة واحدة على الأقل.");
+    PERIODS = out; sortPeriods(); savePeriodsStore(); perDraft = null;
+    applyPeriods(); renderPeriods(); pushPeriods(true);
+    toast("حُفظت الحصص. التغيير يسري على التسجيلات الجديدة.");
+  }
+  function perReset() {
+    if (!confirm("استرجاع الحصص الافتراضية (ص1–ص4، م1–م3)؟")) return;
+    PERIODS = DEFAULT_PERIODS.map(p => ({ ...p })); savePeriodsStore(); perDraft = null; applyPeriods(); renderPeriods(); pushPeriods(true);
+  }
+
+  // ================= ملاحظة / غياب أستاذ / ساعة تعويضية =================
+  function ntToggle() {
+    const comp = $("ntType").value === "comp";
+    $("ntTimeWrap").style.display = comp ? "" : "none";
+    $("ntPerWrap").style.display = comp ? "none" : "";
+  }
+  function openNoteModal(type) {
+    applyPeriods();
+    $("ntType").value = type || "note";
+    $("ntDate").value = $("scanDate").value || todayISO();
+    $("ntClass").innerHTML = `<option value="">— بدون —</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    $("teacherList").innerHTML = people.filter(p => p.role === "أستاذ").map(p => `<option value="${esc(p.id)} — ${esc(tName(p))}"></option>`).join("");
+    $("ntText").value = ""; $("ntTeacher").value = ""; $("ntStart").value = ""; $("ntEnd").value = "";
+    if ($("scanPeriod").value) $("ntPeriod").value = $("scanPeriod").value;
+    ntToggle(); $("noteModal").classList.add("open");
+  }
+  const closeNote = () => $("noteModal").classList.remove("open");
+  function saveNote() {
+    const type = $("ntType").value, date = $("ntDate").value || todayISO(), cls = $("ntClass").value, text = $("ntText").value.trim();
+    const tv = $("ntTeacher").value.trim(), tid = tv.split(" — ")[0].trim();
+    const t = people.find(p => p.role === "أستاذ" && p.id.toUpperCase() === tid.toUpperCase());
+    let period = $("ntPeriod").value, comp = false;
+    if ((type === "tabs" || type === "tlate") && !tv) return alert("اختر الأستاذ.");
+    if (type === "note" && !text) return alert("اكتب الملاحظة.");
+    if (type === "comp") {
+      const st = $("ntStart").value, en = $("ntEnd").value;
+      if (!st || !en || st >= en) return alert("حدد وقت بداية ونهاية صحيحين للساعة التعويضية.");
+      period = `تعويضية (${st} - ${en})`; comp = true;
+      if (!PERIODS.some(p => p.label === period)) {
+        PERIODS.push({ name: "تعويضية", start: st, end: en, label: period, comp: true, date });
+        sortPeriods(); savePeriodsStore(); applyPeriods(); pushPeriods(true);
+      }
+    }
+    const now = new Date();
+    logs.unshift({
+      id: t ? t.id : `NOTE-${now.getTime()}`, fullName: t ? tName2(t) : (tv || "—"),
+      role: (type === "tabs" || type === "tlate") ? "أستاذ" : "ملاحظة", group: t ? t.group : "",
+      day: arabicDays[new Date(date + "T12:00:00").getDay()], date,
+      time: now.toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+      period, status: type === "tabs" ? "غائب" : type === "tlate" ? "متأخر" : "ملاحظة",
+      device: "إدخال إداري", ts: now.getTime(), cls, comp, note: text
+    });
+    saveState(); HIST = null; closeNote(); renderRecentScans();
+    toast(type === "comp" ? "سُجّلت الساعة التعويضية" : "تم الحفظ");
+    if ($("registry").classList.contains("active")) dyRender(true);
+  }
+
+  // ================= السجل اليومي لكل قسم =================
+  const pStart = l => { const m = /\((\d{1,2}):(\d\d)/.exec(l || ""); return m ? (+m[1]) * 60 + (+m[2]) : 9999; };
+  function periodLabelsFor(L, S) {
+    const set = new Set(PERIODS.filter(p => !p.comp).map(p => p.label));
+    (L || []).concat(S || []).forEach(x => { if (x.period && x.period !== "بوابة") set.add(x.period); });
+    return [...set].sort((a, b) => pStart(a) - pStart(b) || a.localeCompare(b));
+  }
+  function buildDailyBody(date, cls, per, q, LG, SB) {
+    const L = LG.filter(l => l.date === date), S = SB.filter(s => s.date === date);
+    const toks = nrm(q || "").split(/\s+/).filter(Boolean);
+    const match = l => !toks.length || toks.every(t => nrm(`${l.fullName} ${l.id}`).includes(t));
+    const pers = periodLabelsFor(L, S).filter(p => !per || p === per);
+    const classes = [...new Set([...S.map(s => s.className), ...L.filter(l => l.role === "تلميذ").map(l => l.group)])]
+      .filter(c => c && c !== "غير محدد" && (!cls || c === cls)).sort((a, b) => String(a).localeCompare(String(b), "ar"));
+    const nm = arr => arr.map(l => esc(l.fullName)).join("، ") || "—";
+    let h = "";
+    classes.forEach(c => {
+      const rows = []; let ta = 0, tl = 0;
+      pers.forEach(p => {
+        const ss = S.filter(s => s.className === c && s.period === p);
+        const stu = L.filter(l => l.role === "تلميذ" && l.group === c && l.period === p && match(l));
+        const A = stu.filter(l => l.status === "غائب"), T = stu.filter(l => l.status === "متأخر");
+        const tch = L.filter(l => l.role === "أستاذ" && l.cls === c && l.period === p && (l.status === "غائب" || l.status === "متأخر"));
+        const nts = L.filter(l => l.status === "ملاحظة" && l.period === p && l.cls === c).map(l => `${l.comp ? "ساعة تعويضية: " : ""}${l.note || ""}`)
+          .concat(ss.filter(s => s.notes).map(s => s.notes));
+        if (!ss.length && !A.length && !T.length && !tch.length && !nts.length) return;
+        if (toks.length && !A.length && !T.length) return;
+        ta += A.length; tl += T.length;
+        const s0 = ss[0];
+        const who = s0 ? `${esc(s0.subject)}<br><small>${esc(s0.teacher)}</small>` : "—";
+        const tchTxt = tch.length ? `<br><b style="color:#b91c1c">${tch.map(t => esc(t.fullName) + " (" + esc(t.status) + ")").join("، ")}</b>` : "";
+        rows.push(trow([esc(p), who + tchTxt, A.length, nm(A), T.length, nm(T), esc(nts.join(" | ")) || "—"]));
+      });
+      if (!rows.length) return;
+      h += `<h2>القسم ${esc(c)} — غياب ${ta} / تأخر ${tl}</h2>` + tbl(["الحصة", "المادة والأستاذ", "غياب", "أسماء الغائبين", "تأخر", "أسماء المتأخرين", "ملاحظات"], rows);
+    });
+    const st = L.filter(l => l.role !== "تلميذ" && l.role !== "ملاحظة" && (l.status === "غائب" || l.status === "متأخر") && (!per || l.period === per) && match(l))
+      .sort((a, b) => pStart(a.period) - pStart(b.period));
+    h += `<h2>غياب وتأخر الأساتذة والموظفين والعمال (${st.length})</h2>` + tbl(["الحصة", "الصفة", "الاسم", "المادة / المهمة", "القسم", "الحالة", "ملاحظة"],
+      st.map(l => trow([l.period, l.role, l.fullName, l.group, l.cls || "—", l.status, l.note || ""].map(esc))));
+    const nl = L.filter(l => l.status === "ملاحظة" && (!per || l.period === per));
+    h += `<h2>الساعات التعويضية والملاحظات (${nl.length})</h2>` + tbl(["الحصة", "النوع", "القسم", "الأستاذ", "الملاحظة"],
+      nl.map(l => trow([l.period, l.comp ? "ساعة تعويضية" : "ملاحظة", l.cls || "—", l.fullName, l.note || ""].map(esc))));
+    return h;
+  }
+  const dyOpts = () => ({ date: $("dyDate").value || todayISO(), cls: $("dyClass").value, per: $("dyPeriod").value, q: $("dyQ").value });
+  let dyT; const dyDebounced = () => { clearTimeout(dyT); dyT = setTimeout(() => dyRender(false), 200); };
+  async function dyRender(fresh) {
+    await loadHist(fresh !== false);
+    const o = dyOpts();
+    $("dyOut").innerHTML = buildDailyBody(o.date, o.cls, o.per, o.q, HIST.logs, HIST.subs);
+  }
+  async function dyReport(mode) {
+    await loadHist(true);
+    const o = dyOpts(), title = `السجل اليومي — ${o.date}`;
+    showHtml(title, docShell(title, `${o.cls || "كل الأقسام"} — ${o.per || "كل الحصص"}`, buildDailyBody(o.date, o.cls, o.per, o.q, HIST.logs, HIST.subs)), mode === 1);
   }
 
   function initLock() {
