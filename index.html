@@ -345,6 +345,47 @@
     .lock-ic .ic { width: 34px; height: 34px; }
     .lock-box input { text-align: center; font-size: 1.1rem; letter-spacing: 2px; }
     .lock-now { margin: auto 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); padding: 11px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+
+    /* ===== بطاقة الهوية الجديدة ===== */
+    .bio-card { background: linear-gradient(135deg, #fffdf6 0%, #eef7f4 52%, #f6efdc 100%); border: 0.5mm solid #0f3d3e; border-radius: 3.2mm; padding: 0; justify-content: flex-start; box-shadow: inset 0 0 0 0.6mm #fff, inset 0 0 0 0.95mm #c8a24a; }
+    .bio-card > *:not(.bio-wm) { position: relative; z-index: 2; }
+    .bio-card::before {
+      content: "المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆ المازري ◆";
+      font-family: 'Reem Kufi', sans-serif; font-size: 7.5pt; line-height: 2.1; word-spacing: 1.2mm;
+      position: absolute; top: -25%; left: -25%; right: -25%; bottom: -25%;
+      transform: rotate(-22deg); color: rgba(15, 61, 62, 0.075); text-align: center;
+      white-space: normal; pointer-events: none; z-index: 0; transition: none;
+    }
+    .bio-wm {
+      position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); z-index: 1; pointer-events: none;
+      font-family: 'Reem Kufi', sans-serif; font-size: 21pt; font-weight: 700; white-space: nowrap;
+      color: rgba(15, 61, 62, 0.07); -webkit-text-stroke: 0.2mm rgba(200, 162, 74, 0.6);
+    }
+    .bio-wm::before, .bio-wm::after { content: ""; display: inline-block; width: 8mm; height: 0.5mm; vertical-align: middle; margin: 0 2mm; background: linear-gradient(90deg, transparent, #c8a24a, transparent); }
+    .class-card .bio-wm { font-size: 24pt; }
+    .bio-header { display: flex; align-items: center; justify-content: space-between; gap: 2mm; text-align: right; padding: 1.3mm 2.8mm; border: 0; border-bottom: 0.5mm solid #c8a24a; background: linear-gradient(100deg, #0b2d2e, #14615f); color: #fff; }
+    .idc-rep { font-size: 4.4pt; line-height: 1.5; color: #f1e3b0; font-weight: 700; min-width: 24mm; }
+    .bio-header .school-title { flex: 1; text-align: center; font-family: 'Reem Kufi', sans-serif; font-size: 10.5pt; font-weight: 700; color: #fff; line-height: 1.15; }
+    .bio-header .school-title small { display: block; font-family: 'Amiri', serif; font-size: 5pt; font-weight: 400; color: #f1e3b0; }
+    .bio-header .card-role { margin: 0; background: #c8a24a; color: #1a1a1a; font-size: 6pt; font-weight: 800; padding: 0.3mm 2.4mm; border-radius: 999px; white-space: nowrap; }
+    .r-a .bio-header { background: linear-gradient(100deg, #7c2d12, #b45309); }
+    .r-e .bio-header { background: linear-gradient(100deg, #1e3a8a, #3b5bb5); }
+    .r-w .bio-header { background: linear-gradient(100deg, #374151, #4b5563); }
+    .bio-body { padding: 1.6mm 2.8mm 0.8mm; grid-template-columns: 18mm 1fr 21mm; }
+    .bio-photo { width: 17mm; height: 22mm; border: 0.5mm solid #c8a24a; box-shadow: 0 0 0 0.3mm #0f3d3e; border-radius: 1.2mm; background: #fff; }
+    .bio-info { font-size: 6.8pt; line-height: 1.35; }
+    .bio-info div { display: flex; gap: 1.2mm; border-bottom: 0.15mm dotted #94a3b8; padding: 0.15mm 0; }
+    .bio-info div strong { min-width: 9mm; color: #0f3d3e; }
+    .bio-info div span { font-weight: 700; }
+    .class-card .bio-info { font-size: 7.4pt; }
+    .class-card .bio-info div { display: block; border: 0; }
+    .bio-qr { width: 21mm; height: 21mm; border: 0.3mm solid #0f3d3e; background: #fff; }
+    .class-card .bio-qr { width: 34mm; height: 34mm; }
+    .bio-footer { margin-top: auto; display: flex; justify-content: space-between; padding: 0.7mm 2.8mm; font-size: 6pt; color: #f1e3b0; background: linear-gradient(100deg, #0b2d2e, #14615f); border: 0; border-top: 0.4mm solid #c8a24a; }
+    .r-a .bio-footer { background: linear-gradient(100deg, #7c2d12, #b45309); }
+    .r-e .bio-footer { background: linear-gradient(100deg, #1e3a8a, #3b5bb5); }
+    .r-w .bio-footer { background: linear-gradient(100deg, #374151, #4b5563); }
+    .bio-footer strong { color: #fff; }
   </style>
 </head>
 <body>
@@ -411,6 +452,13 @@
         <button type="button" class="btn btn-primary" onclick="showReport(dayOpts(),{print:true})">🖨️ طباعة / PDF</button>
         <button type="button" class="btn btn-warning" onclick="storeDay()">💾 تخزين على القرص</button>
         <button type="button" class="btn btn-outline" onclick="switchTab('archive')">🗄️ الأرشيف</button>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="btn btn-warning" onclick="endSession()">🔄 إنهاء الجلسة وبدء جلسة جديدة</button>
+        <button type="button" class="btn btn-danger" onclick="resetSession()">🗑️ تصفير وإعادة الإدخال</button>
+        <label><input type="checkbox" id="autoSess" checked /> تبديل الحصة وتصفير القائمة آلياً عند تغيّر الساعة</label>
+        <span class="status-badge status-active" id="sessInfo"></span>
       </div>
 
       <div class="scanner-layout">
@@ -560,9 +608,9 @@
       <div class="controls-row">
         <input type="text" id="cardSearch" placeholder="بحث بالاسم، اللقب، أو المعرف..." oninput="renderCards()" />
         <select id="cardFilterRole" onchange="renderCards()">
-          <option value="all">الكل (تلاميذ وأساتذة)</option>
+          <option value="all">الكل</option>
           <option value="تلميذ">قائمة التلاميذ</option>
-          <option value="أستاذ">قائمة الأساتذة</option>
+          <option value="أستاذ">قائمة الأساتذة</option><option value="موظف">قائمة الموظفين</option><option value="عامل مهني">قائمة العمال المهنيين</option>
         </select>
         <select id="cardFilterClass" onchange="renderCards()">
           <option value="all">جميع الأقسام والمواد</option>
@@ -618,7 +666,7 @@
         <label style="flex:1 1 360px;">رابط Apps Script Web App (ينتهي بـ /exec):
           <input type="text" id="gscriptUrlInput" style="width:100%; margin-top:4px;" placeholder="https://script.google.com/macros/s/XXXX.../exec" />
         </label>
-        <label style="flex:1 1 200px;">رمز الإدارة (اختياري، يطابق ADMIN_TOKEN في السكربت):
+        <label style="flex:1 1 200px;">رمز الإدارة (إلزامي، يطابق ADMIN_TOKEN في السكربت):
           <input type="password" id="gtokenInput" style="width:100%; margin-top:4px;" placeholder="••••" />
         </label>
       </div>
@@ -632,12 +680,60 @@
     </div>
 
     <div class="panel">
+      <h2>رموز اليوم لفتح نماذج الأقسام</h2>
+      <p class="hint">يتغير الرمز تلقائياً كل يوم ويُتحقق منه في خادم Google، ولا تظهر أسماء التلاميذ للمراقب قبل إدخاله. سلّم كل مراقب رمز قسمه شفهياً أو برسالة خاصة، ولا تطبعه على بطاقة القسم.</p>
+      <div class="controls-row">
+        <button type="button" class="btn btn-primary" onclick="loadDayCodes()">🔄 جلب رموز اليوم</button>
+        <button type="button" class="btn btn-accent" onclick="printDayCodes()">🖨️ طباعة القائمة</button>
+      </div>
+      <div class="scan-status" id="codesInfo">اضغط «جلب رموز اليوم».</div>
+      <div style="overflow:auto;"><table><thead><tr><th>القسم</th><th>رمز اليوم</th></tr></thead><tbody id="codesBody"></tbody></table></div>
+    </div>
+
+    <div class="panel">
       <h2>الإرساليات الواردة من الأقسام</h2>
       <div style="overflow:auto;">
         <table>
           <thead><tr><th>وقت الإرسال</th><th>القسم</th><th>الحصة</th><th>المادة / الأستاذ</th><th>الغياب</th><th>التأخر</th><th>المراقب</th><th>ملاحظات</th></tr></thead>
           <tbody id="gformsResponsesBody"></tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ البحث وسجل الفصل ============ -->
+  <section id="registry" class="section">
+    <div class="backbar"><button type="button" class="btn btn-outline" onclick="goHome()">🔙 الرجوع للرئيسية</button><div class="back-title">البحث وسجل الفصل</div></div>
+    <div class="panel">
+      <h2>محرك البحث السريع (تلميذ / أستاذ / موظف / عامل مهني)</h2>
+      <div class="controls-row">
+        <input type="text" id="rgQ" placeholder="اكتب اسماً أو لقباً أو معرفاً أو قسماً..." style="flex:1 1 280px" oninput="rgSearchDebounced()" />
+        <select id="rgRole" onchange="rgSearch()"><option value="all">الجميع</option><option value="تلميذ">التلاميذ</option><option value="أستاذ">الأساتذة</option><option value="موظف">الموظفون</option><option value="عامل مهني">العمال المهنيون</option></select>
+      </div>
+      <div class="scan-status" id="rgInfo"></div>
+      <div style="overflow:auto;max-height:430px;">
+        <table><thead><tr><th>المعرف</th><th>الاسم واللقب</th><th>الصفة</th><th>القسم / المهمة</th><th>غياب (حصص)</th><th>تأخر</th><th>الملف</th></tr></thead><tbody id="rgBody"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>سجل الغياب والتأخر للفصل أو السنة</h2>
+      <p class="hint">يُجمَّع من التقارير اليومية المؤرشفة تلقائياً: لكل قسم جدول بكل تلميذ مع الحصيلة الشهرية والمجموع، ثم الأساتذة والموظفون والعمال. جاهز للطباعة بدل البحث اليدوي.</p>
+      <div class="controls-row">
+        <button type="button" class="btn btn-outline" onclick="setTerm(1)">الثلاثي الأول</button>
+        <button type="button" class="btn btn-outline" onclick="setTerm(2)">الثلاثي الثاني</button>
+        <button type="button" class="btn btn-outline" onclick="setTerm(3)">الثلاثي الثالث</button>
+        <button type="button" class="btn btn-outline" onclick="setTerm(0)">السنة الدراسية كاملة</button>
+      </div>
+      <div class="controls-row">
+        <label>من: <input type="date" id="rgFrom" /></label>
+        <label>إلى: <input type="date" id="rgTo" /></label>
+        <label>القسم: <select id="rgClass"></select></label>
+        <label><input type="checkbox" id="rgStaff" checked /> إدراج الأساتذة والموظفين والعمال</label>
+      </div>
+      <div class="controls-row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-accent" onclick="rgReport(0)">👁️ معاينة السجل</button>
+        <button type="button" class="btn btn-primary" onclick="rgReport(1)">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn btn-warning" onclick="rgReport(2)">💾 تخزين على القرص</button>
       </div>
     </div>
   </section>
@@ -662,6 +758,9 @@
       <div class="controls-row">
         <button type="button" class="btn btn-primary" onclick="pickDiskFolder()">📁 اختيار مجلد الحفظ</button>
         <button type="button" class="btn btn-warning" onclick="saveAllPending()">💾 حفظ التقارير المعلّقة على القرص</button>
+        <button type="button" class="btn btn-accent" onclick="savePhotosToDisk()">📁 حفظ الصور على القرص</button>
+        <button type="button" class="btn btn-outline" onclick="restorePhotosFromDisk()">📥 استرجاع الصور من القرص</button>
+        <button type="button" class="btn btn-outline" onclick="exportPublicBuild()">📦 نسخة للنشر على GitHub (بلا بيانات)</button>
         <label>وقت إنهاء اليوم آلياً: <input type="time" id="endTimeInput" onchange="saveEndTime()" /></label>
       </div>
       <div class="controls-row">
@@ -720,12 +819,12 @@
     <div class="form-grid">
       <label>الرقم التعريفي (QR): <input type="text" id="editId" /></label>
       <label>الصفة:
-        <select id="editRole"><option value="تلميذ">تلميذ</option><option value="أستاذ">أستاذ</option></select>
+        <select id="editRole"><option value="تلميذ">تلميذ</option><option value="أستاذ">أستاذ</option><option value="موظف">موظف</option><option value="عامل مهني">عامل مهني</option></select>
       </label>
       <label>اللقب: <input type="text" id="editLastName" /></label>
       <label>الاسم: <input type="text" id="editFirstName" /></label>
       <label>السن: <input type="number" id="editAge" min="10" max="70" /></label>
-      <label>القسم أو المادة: <input type="text" id="editGroup" list="classOptions" /></label>
+      <label>القسم / المادة / الوظيفة: <input type="text" id="editGroup" list="classOptions" /></label>
       <label>الولي / الهاتف: <input type="text" id="editGuardian" /></label>
       <label>صلاحية البطاقة: <input type="text" id="editValidity" value="2026 - 2029" /></label>
       <label style="grid-column: span 2;">الحالة (توقيف في عطلة مرضية أو تحويل):
@@ -872,6 +971,7 @@
     if (tabId === "cards") { populateClassSelectors(); renderCards(); }
     if (tabId === "logs") renderLogs();
     if (tabId === "archive") renderArchive();
+    if (tabId === "registry") renderRegistry();
     if (tabId === "gforms") { renderGformTable(); fetchFromGoogleSheet(true); }
   }
 
@@ -1046,6 +1146,7 @@
       time: now.toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
       period: periodVal,
       status: statusVal,
+      ts: now.getTime(),
       device: videoStream
         ? (($("cameraSelect").selectedOptions[0] || {}).textContent || "كاميرا الجهاز")
         : "إدخال يدوي"
@@ -1063,9 +1164,11 @@
   const tName2 = p => `${p.firstName || ""} ${p.lastName || ""}`.trim();
 
   function renderRecentScans() {
-    $("recentScansBody").innerHTML = logs.filter(l => !l.gkey).slice(0, 12).map(l => `
+    const mine = logs.filter(l => !l.gkey && (l.ts || 0) >= sessionStart);
+    $("recentScansBody").innerHTML = mine.slice(0, 12).map(l => `
       <tr><td>${esc(l.time)}</td><td><strong>${esc(l.fullName)}</strong></td><td>${esc(l.role)} - ${esc(l.group)}</td><td>${esc(l.status)}${l.sent ? " ✔" : ""}</td></tr>
     `).join("");
+    const si = $("sessInfo"); if (si) si.textContent = `الجلسة الحالية: ${mine.length} تسجيل`;
     renderMonitorSubs();
   }
 
@@ -1312,31 +1415,37 @@
   }
 
   // ================= البطاقات =================
+  const ROLE_INFO = {
+    "تلميذ": { t: "بطاقة التلميذ", g: "القسم", x: "الولي", c: "r-s" },
+    "أستاذ": { t: "بطاقة أستاذ", g: "المادة", x: "الهاتف", c: "r-a" },
+    "موظف": { t: "بطاقة موظف", g: "الوظيفة", x: "الهاتف", c: "r-e" },
+    "عامل مهني": { t: "بطاقة عامل مهني", g: "المهنة", x: "الهاتف", c: "r-w" }
+  };
   function buildBioCardHtml(p) {
-    const isTeacher = p.role === "أستاذ";
+    const R = ROLE_INFO[p.role] || ROLE_INFO["تلميذ"];
     const isStopped = p.status && p.status !== "نشط";
     const photoHtml = p.photo ? `<img src="${esc(p.photo)}" alt="صورة" />` : `<span>صورة<br>شمسية</span>`;
     return `
-      <div class="bio-card ${isStopped ? "suspended" : ""}">
+      <div class="bio-card ${R.c} ${isStopped ? "suspended" : ""}">
+        <div class="bio-wm">إكمالية المازري</div>
         <div class="bio-header">
-          <div class="school-title">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div>
-          <span class="card-role ${isTeacher ? "teacher" : ""}">${isTeacher ? "بطاقة أستاذ" : "بطاقة التلميذ"}</span>
+          <div class="idc-rep">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية</div>
+          <div class="school-title">إكمالية المازري<small>أولاد سيدي ابراهيم - بوسعادة</small></div>
+          <span class="card-role">${R.t}</span>
         </div>
         <div class="bio-body">
           <div class="bio-photo">${photoHtml}</div>
           <div class="bio-info">
-            <div><strong>اللقب:</strong> ${esc(p.lastName || "-")}</div>
-            <div><strong>الاسم:</strong> ${esc(p.firstName || "-")}</div>
-            <div><strong>${isTeacher ? "المادة" : "القسم"}:</strong> ${esc(p.group || "-")} &nbsp;|&nbsp; <strong>السن:</strong> ${esc(p.age || "-")}</div>
-            <div><strong>${isTeacher ? "الهاتف" : "الولي"}:</strong> ${esc(p.guardian || "-")}</div>
+            <div><strong>اللقب</strong><span>${esc(p.lastName || "-")}</span></div>
+            <div><strong>الاسم</strong><span>${esc(p.firstName || "-")}</span></div>
+            <div><strong>${R.g}</strong><span>${esc(p.group || "-")}</span></div>
+            ${p.role === "تلميذ" && p.age ? `<div><strong>السن</strong><span>${esc(p.age)}</span></div>` : ""}
+            <div><strong>${R.x}</strong><span>${esc(p.guardian || "-")}</span></div>
             ${isStopped ? `<div><span class="status-badge status-stopped">${esc(p.status)}</span></div>` : ""}
           </div>
           <div class="bio-qr">${generateQrHtml(p.id)}</div>
         </div>
-        <div class="bio-footer">
-          <span>المعرف: <strong>${esc(p.id)}</strong></span>
-          <span>الصلاحية: <strong>${esc(p.validity || "2026 - 2029")}</strong></span>
-        </div>
+        <div class="bio-footer"><span>رقم التعريف: <strong>${esc(p.id)}</strong></span><span>صالحة إلى: <strong>${esc(p.validity || "2026 - 2029")}</strong></span></div>
       </div>`;
   }
 
@@ -1351,8 +1460,10 @@
     const n = peopleOf(cls).length;
     return `
       <div class="bio-card class-card">
+        <div class="bio-wm">إكمالية المازري</div>
         <div class="bio-header">
-          <div class="school-title">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div>
+          <div class="idc-rep">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية</div>
+          <div class="school-title">إكمالية المازري<small>أولاد سيدي ابراهيم - بوسعادة</small></div>
           <span class="card-role">بطاقة القسم</span>
         </div>
         <div class="bio-body">
@@ -1360,8 +1471,8 @@
             <div class="class-big">${esc(cls)}</div>
             <div>عدد التلاميذ: <strong>${n}</strong></div>
             <div style="margin-top:1mm;">① امسح الرمز بهاتفك</div>
-            <div>② التاريخ والساعة تلقائيان</div>
-            <div>③ اكتب اسم المراقب، اختر الحصة والمادة والأستاذ</div>
+            <div>② أدخل رمز اليوم (تسلّمه الإدارة)</div>
+            <div>③ اسم المراقب، الحصة، المادة والأستاذ</div>
             <div>④ حدّد الغائبين والمتأخرين ثم أرسل</div>
           </div>
           <div class="bio-qr">${generateQrHtml(link, "L")}</div>
@@ -1683,7 +1794,7 @@
     gAdminToken = ($("gtokenInput").value || "").trim();
     try {
       localStorage.setItem("mazari_gscript_url", gscriptUrl);
-      localStorage.setItem("mazari_gtoken", gAdminToken);
+      if (!SEC) localStorage.setItem("mazari_gtoken", gAdminToken);
     } catch (e) {}
     setGStatus("✅ تم حفظ إعدادات الربط.", true);
   }
@@ -1882,6 +1993,7 @@
     { id: "teachers", ic: "teacher", t: "قاعدة الأساتذة", d: "الأساتذة وملاحظات المراقبين" },
     { id: "cards", ic: "idcard", t: "كل البطاقات", d: "عرض وطباعة بطاقات التعريف" },
     { id: "logs", ic: "clip", t: "السجل والتقارير", d: "سجل التسجيلات وتصدير Excel" },
+    { id: "registry", ic: "search", t: "البحث وسجل الفصل", d: "محرك بحث ودفتر الغياب للثلاثي والسنة" },
     { id: "archive", ic: "archive", t: "الأرشيف والتقارير النهائية", d: "تقارير نهاية اليوم والتخزين على القرص" },
     { id: "gforms", ic: "file", t: "ربط Google Sheets", d: "استقبال إرساليات المراقبين" }
   ];
@@ -2007,6 +2119,10 @@
         }).filter(Boolean);
         body += `<h2>الأقسام التي لم تُبلّغ</h2>` + tbl(["الحصة", "الأقسام"], rows);
       }
+      const sm = new Map();
+      L.filter(l => l.role !== "تلميذ").forEach(l => { if (!sm.has(l.id)) sm.set(l.id, { n: l.fullName, r: l.role, g: l.group, it: [] }); sm.get(l.id).it.push(l); });
+      body += `<h2>الأساتذة والموظفون والعمال (${sm.size})</h2>` + tbl(["الصفة", "الاسم", "المهمة / المادة", "التسجيلات"],
+        [...sm.values()].map(x => trow([esc(x.r), esc(x.n), esc(x.g), esc(x.it.slice().reverse().map(i => `${i.status} ${i.time}${i.period && i.period !== "بوابة" ? " (" + shortP(i.period) + ")" : ""}`).join("، "))])));
       body += `<h2>ملاحظات المراقبين على الأساتذة</h2>` + tbl(["التاريخ", "الحصة", "القسم", "الأستاذ", "المراقب", "الملاحظة"],
         S.filter(s => s.notes).map(s => trow([s.date, s.period, s.className, s.teacher, s.monitor, s.notes].map(esc))));
     }
@@ -2034,14 +2150,15 @@
   }
   function closeReport() { $("reportModal").classList.remove("open"); }
 
-  function formReport(print) {
+  async function formReport(print) {
+    await loadHist(true);
     let from = $("rpFrom").value || todayISO(), to = $("rpTo").value || from;
     if (from > to) [from, to] = [to, from];
     const cls = $("rpClass").value;
     const sv = ($("rpStudent").value || "").split(" — ")[0].trim();
     const stud = sv && people.find(p => p.id.toUpperCase() === sv.toUpperCase());
     if (sv && !stud) return alert("لم يُعثر على تلميذ بهذا المعرف. اختر من القائمة المقترحة.");
-    showReport({ from, to, cls, studentId: stud ? stud.id : "", title: stud ? `تقرير التلميذ: ${tName(stud)}` : cls ? `تقرير القسم ${cls}` : "تقرير الحضور والغياب" }, { print });
+    showReport({ snap: { logs: HIST.logs, subs: HIST.subs }, from, to, cls, studentId: stud ? stud.id : "", title: stud ? `تقرير التلميذ: ${tName(stud)}` : cls ? `تقرير القسم ${cls}` : "تقرير الحضور والغياب" }, { print });
   }
 
   // ================= قاعدة IndexedDB + التخزين على القرص =================
@@ -2094,7 +2211,7 @@
     const fh = await dir.getFileHandle(name, { create: true });
     const w = await fh.createWritable(); await w.write(content); await w.close();
   }
-  const fullBackup = () => ({ app: "mazari", version: 2, exportedAt: new Date().toISOString(), classesList, people, logs, subs, archive });
+  const fullBackup = strip => ({ app: "mazari", version: 2, exportedAt: new Date().toISOString(), classesList, people: strip ? people.map(p => ({ ...p, photo: "" })) : people, logs, subs, archive });
 
   async function saveDayToDisk(date, interactive, data) {
     if (!data) { try { data = await secGetDay(date); } catch (e) {} }
@@ -2104,7 +2221,7 @@
       try {
         await writeToDisk(`تقرير_${date}.html`, html, "التقارير");
         await writeToDisk(`بيانات_${date}.json`, JSON.stringify(data), "البيانات");
-        await writeToDisk("نسخة_احتياطية_كاملة.json", JSON.stringify(fullBackup()), null);
+        await writeToDisk("نسخة_احتياطية_كاملة.json", JSON.stringify(fullBackup(true)), null);
         const m = archive.find(a => a.date === date); if (m) { m.disk = true; saveArchiveMeta(); }
         updateDiskStatus();
         return true;
@@ -2180,6 +2297,7 @@
       const dates = [...new Set([...logs.map(l => l.date), ...subs.map(s => s.date)])]
         .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && (d < today || (d === today && hhmm >= endTime)) && !archive.some(a => a.date === d));
       for (const d of dates) { await closeDay(d, true); toast(`أُنهي يوم ${d} آلياً وأُصدر تقريره النهائي`); }
+      await pruneOld();
     } finally { dayBusy = false; }
   }
 
@@ -2247,6 +2365,7 @@
     loadDirHandle();
     setTimeout(autoDayCheck, 1500);
     setInterval(autoDayCheck, 60000);
+    setInterval(sessionTick, 20000); setTimeout(sessionTick, 2000); renderRecentScans();
   }
 
   // ================= الأمان: قفل + تشفير AES-GCM (مفتاح البيانات يُغلَّف برمز كل دور) =================
@@ -2293,7 +2412,7 @@
   function secPersistNow() {
     clearTimeout(persistT);
     if (!SEC || !SEC_OPEN || !DEK) return persistP;
-    const snap = JSON.stringify({ classesList, people, logs, subs });
+    const snap = JSON.stringify({ classesList, people, logs, subs, cfg: { t: gAdminToken } });
     persistP = persistP.then(async () => {
       try { localStorage.setItem("mazari_enc", await aesEnc(snap)); } catch (e) { toast("تعذر الحفظ: مساحة التخزين ممتلئة"); }
     });
@@ -2346,7 +2465,7 @@
         await secPersistNow();
         if (!localStorage.getItem("mazari_enc")) { SEC = null; DEK = null; return err("تعذر تشفير البيانات."); }
         localStorage.setItem("mazari_sec", JSON.stringify(sec));
-        ["mazari_classes", "mazari_people", "mazari_logs", "mazari_subs"].forEach(k => localStorage.removeItem(k));
+        ["mazari_classes", "mazari_people", "mazari_logs", "mazari_subs", "mazari_gtoken"].forEach(k => localStorage.removeItem(k));
       } else {
         const f = failState();
         if (Date.now() < f.until) return err(`محاولات خاطئة كثيرة. انتظر ${Math.ceil((f.until - Date.now()) / 1000)} ثانية.`);
@@ -2359,7 +2478,7 @@
         try { localStorage.setItem("mazari_fail", JSON.stringify({ n: 0, until: 0 })); } catch (e) {}
         ROLE = role;
         const blob = localStorage.getItem("mazari_enc");
-        if (blob) { const d = JSON.parse(await aesDec(blob)); classesList = d.classesList || []; people = d.people || []; logs = d.logs || []; subs = d.subs || []; }
+        if (blob) { const d = JSON.parse(await aesDec(blob)); classesList = d.classesList || []; people = d.people || []; logs = d.logs || []; subs = d.subs || []; gAdminToken = (d.cfg && d.cfg.t) || ""; $("gtokenInput").value = gAdminToken; }
         SEC_OPEN = true;
       }
       postUnlock();
@@ -2387,7 +2506,7 @@
     ["previewModal", "editModal", "reportModal"].forEach(id => $(id).classList.remove("open"));
     $("a4Print").innerHTML = ""; $("reportFrame").srcdoc = ""; $("previewContainer").innerHTML = "";
     SEC_OPEN = false; DEK = null; ROLE = "dir"; currentReport = null;
-    classesList = []; people = []; logs = []; subs = [];
+    classesList = []; people = []; logs = []; subs = []; gAdminToken = ""; $("gtokenInput").value = ""; $("codesBody").innerHTML = ""; $("rgBody").innerHTML = ""; HIST = null; HIDX = {};
     [renderCards, renderClasses, renderRecentScans, renderTeachers, renderDashboard, renderLogs, renderGformTable, renderArchive, renderHome].forEach(f => { try { f(); } catch (e) {} });
     toggleDrawer(false);
     showLock("unlock");
@@ -2421,6 +2540,259 @@
     $("secDirNew").value = ""; $("secMonNew").value = "";
     armIdle(); toast("تم حفظ إعدادات الأمان");
   }
+  let dayCodes = null;
+  async function loadDayCodes() {
+    const url = currentGsUrl();
+    if (!url) return setGStatus("أدخل رابط Apps Script واحفظه أولاً.", false);
+    if (!gAdminToken) return setGStatus("أدخل رمز الإدارة (ADMIN_TOKEN) واحفظه أولاً.", false);
+    try {
+      const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}action=codes&token=${encodeURIComponent(gAdminToken)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "استجابة غير متوقعة");
+      dayCodes = data;
+      const rows = data.scope === "day" ? [["كل الأقسام", data.day]] : Object.entries(data.codes).sort((a, b) => a[0].localeCompare(b[0], "ar"));
+      $("codesBody").innerHTML = rows.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td style="font-size:1.3rem;letter-spacing:4px;font-weight:700">${esc(r[1])}</td></tr>`).join("") || `<tr><td colspan="2">لا توجد أقسام في الخادم. ارفع القوائم أولاً.</td></tr>`;
+      $("codesInfo").className = "scan-status ok";
+      $("codesInfo").textContent = `رموز يوم ${data.date} (تنتهي منتصف الليل بتوقيت الجزائر).`;
+    } catch (err) {
+      $("codesInfo").className = "scan-status dup";
+      $("codesInfo").textContent = "تعذر الجلب: " + (err.message || err);
+    }
+  }
+  function printDayCodes() {
+    if (!dayCodes) return toast("اجلب الرموز أولاً.");
+    const rows = dayCodes.scope === "day" ? [["كل الأقسام", dayCodes.day]] : Object.entries(dayCodes.codes).sort((a, b) => a[0].localeCompare(b[0], "ar"));
+    const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>${REPORT_CSS}td{font-size:16pt;letter-spacing:4px}</style></head><body><div class="rh"><div><div class="sc">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div><h1>رموز اليوم لنماذج الأقسام</h1><div class="sub">${esc(dayCodes.date)} — سري: يُسلَّم للمراقبين فقط</div></div></div>${tbl(["القسم", "الرمز"], rows.map(r => trow([esc(r[0]), esc(r[1])])))}</body></html>`;
+    currentReport = { o: { title: "رموز اليوم" }, html };
+    $("reportTitle").textContent = "رموز اليوم";
+    const f = $("reportFrame"); f.onload = null; f.srcdoc = html;
+    $("reportModal").classList.add("open");
+  }
+  // ================= جلسة المسح: تصفير القائمة وتبديل الحصة آلياً =================
+  let sessionStart = Number(localStorage.getItem("mazari_sess")) || 0;
+  let lastAutoPeriod = null, lastDay = todayISO();
+  const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function curPeriodIdx() {
+    const n = new Date(), m = n.getHours() * 60 + n.getMinutes();
+    return PERIODS.findIndex(p => { const [sh, sm] = p.start.split(":").map(Number), [eh, em] = p.end.split(":").map(Number); return m >= sh * 60 + sm && m < eh * 60 + em; });
+  }
+  function startSession() {
+    sessionStart = Date.now();
+    try { localStorage.setItem("mazari_sess", String(sessionStart)); } catch (e) {}
+    lastScanCooldown = {};
+    renderRecentScans();
+  }
+  const sessionRows = date => logs.filter(l => !l.gkey && !l.sent && (l.ts || 0) >= sessionStart && l.date === date);
+  function endSession(auto) {
+    const date = $("scanDate").value || todayISO(), mine = sessionRows(date);
+    if (!auto && !confirm(`إنهاء الجلسة الحالية؟\nيُعتمد ${mine.length} تسجيل وتُصفَّر القائمة لبدء جلسة جديدة.`)) return;
+    mine.forEach(l => { l.sent = true; });
+    saveState();
+    if (mine.length) closeDay(date, true);
+    startSession();
+    const box = $("scanStatusMsg"); box.className = "scan-status ok";
+    box.textContent = `✅ اعتُمد ${mine.length} تسجيل وصُفِّرت القائمة. يمكنك بدء جلسة جديدة.`;
+  }
+  function resetSession() {
+    const date = $("scanDate").value || todayISO(), mine = new Set(sessionRows(date));
+    if (!mine.size) return toast("لا توجد تسجيلات غير معتمدة في هذه الجلسة.");
+    if (!confirm(`حذف ${mine.size} تسجيل غير معتمد من هذه الجلسة لإعادة الإدخال من جديد؟`)) return;
+    logs = logs.filter(l => !mine.has(l));
+    saveState(); lastScanCooldown = {}; renderRecentScans();
+    toast(`حُذف ${mine.size} تسجيل. أعد المسح من جديد.`);
+  }
+  function sessionTick() {
+    if (SEC && !SEC_OPEN) return;
+    const t = todayISO();
+    if (t !== lastDay) { if ($("scanDate").value === lastDay) $("scanDate").value = t; lastDay = t; startSession(); }
+    const i = curPeriodIdx(); if (i < 0) return;
+    const lab = PERIODS[i].label;
+    if (lastAutoPeriod !== null && lab !== lastAutoPeriod && $("autoSess").checked) {
+      $("scanPeriod").value = lab; $("dashPeriod").value = lab;
+      endSession(true);
+      toast(`بدأت الحصة ${lab}: جلسة جديدة وقائمة فارغة.`);
+    }
+    lastAutoPeriod = lab;
+  }
+
+  // ================= السجل التاريخي (الأرشيف + الحي) =================
+  const MONTHS = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  const poIdx = p => PERIODS.findIndex(x => x.label === p);
+  const nrm = s => String(s || "").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+  let HIST = null, HIDX = {}, HIST_T = 0;
+  async function loadHist(force) {
+    if (HIST && !force && Date.now() - HIST_T < 60000) return HIST;
+    const ld = new Set(logs.map(l => l.date)), sd = new Set(subs.map(s => s.date));
+    const L = logs.slice(), S = subs.slice();
+    for (const a of archive) {
+      if (ld.has(a.date) && sd.has(a.date)) continue;
+      let d = null; try { d = await secGetDay(a.date); } catch (e) {}
+      if (!d) continue;
+      if (!ld.has(a.date)) L.push(...(d.logs || []));
+      if (!sd.has(a.date)) S.push(...(d.subs || []));
+    }
+    HIST = { logs: L, subs: S }; HIST_T = Date.now(); HIDX = {};
+    L.forEach(l => {
+      const o = HIDX[String(l.id).toUpperCase()] || (HIDX[String(l.id).toUpperCase()] = { abs: 0, late: 0 });
+      if (l.status === "غائب") o.abs++; else if (l.status === "متأخر") o.late++;
+    });
+    return HIST;
+  }
+  const KEEP_DAYS = 30;
+  async function pruneOld() {
+    const lim = isoOf(new Date(Date.now() - KEEP_DAYS * 864e5)); let changed = false;
+    for (const a of archive.slice()) {
+      if (a.date >= lim) continue;
+      if (!logs.some(l => l.date === a.date) && !subs.some(s => s.date === a.date)) continue;
+      await closeDay(a.date, true);
+      let snap = null; try { snap = await secGetDay(a.date); } catch (e) {}
+      if (!snap) continue;
+      logs = logs.filter(l => l.date !== a.date); subs = subs.filter(s => s.date !== a.date); changed = true;
+    }
+    if (changed) { saveState(); HIST = null; }
+  }
+
+  const docShell = (title, sub, body, css = "") => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>${REPORT_CSS}${css}</style></head><body><div class="rh"><div><div class="sc">إكمالية المازري - أولاد سيدي ابراهيم بوسعادة</div><h1>${esc(title)}</h1><div class="sub">${esc(sub)}</div></div><div class="stamp">صدر بتاريخ<br>${esc(new Date().toLocaleString("ar-DZ"))}</div></div>${body}<div class="ft">إكمالية المازري — نظام الحضور والغياب بالـ QR</div></body></html>`;
+  function showHtml(title, html, print) {
+    currentReport = { o: { title }, html };
+    $("reportTitle").textContent = title;
+    const f = $("reportFrame");
+    f.onload = () => { if (print) { print = false; printReport(); } };
+    f.srcdoc = html; $("reportModal").classList.add("open");
+  }
+
+  function buildProfileHtml(p, LG) {
+    const id = String(p.id).toUpperCase();
+    const L = LG.filter(l => String(l.id).toUpperCase() === id).sort((a, b) => a.date.localeCompare(b.date) || poIdx(a.period) - poIdx(b.period));
+    const A = L.filter(l => l.status === "غائب"), T = L.filter(l => l.status === "متأخر");
+    const kp = (l, v, c = "") => `<div class="kpi ${c}"><span>${l}</span><b>${v}</b></div>`;
+    const photo = p.photo ? `<img src="${esc(p.photo)}" alt="" style="width:26mm;height:33mm;object-fit:cover;border:1px solid #94a3b8;border-radius:4px;float:left;margin-right:10px">` : "";
+    let body = `<div class="idbox">${photo}<b style="font-size:15pt">${esc(tName(p))}</b><br>الصفة: ${esc(p.role)} — ${p.role === "تلميذ" ? "القسم" : "المهمة"}: ${esc(p.group || "-")} — المعرف: ${esc(p.id)}<br>${p.role === "تلميذ" ? "الولي" : "الهاتف"}: ${esc(p.guardian || "-")} — الحالة: ${esc(p.status || "نشط")} — الصلاحية: ${esc(p.validity || "-")}${p.notes ? `<br>ملاحظات: ${esc(p.notes)}` : ""}<div style="clear:both"></div></div>`;
+    body += `<div class="kpis">${kp("غيابات (حصص)", A.length, "r")}${kp("أيام غياب", new Set(A.map(l => l.date)).size, "r")}${kp("تأخرات", T.length, "o")}${kp("تسجيلات دخول", L.filter(l => l.status === "دخول").length, "g")}</div>`;
+    const ms = [...new Set(L.map(l => l.date.slice(0, 7)))].sort();
+    body += `<h2>الحصيلة الشهرية</h2>` + tbl(["الشهر", "غيابات", "أيام الغياب", "تأخرات"], ms.map(m => {
+      const a = A.filter(l => l.date.startsWith(m));
+      return trow([`${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`, a.length, new Set(a.map(l => l.date)).size, T.filter(l => l.date.startsWith(m)).length]);
+    }));
+    body += `<h2>تفصيل الغيابات والتأخرات</h2>` + tbl(["التاريخ", "اليوم", "الحصة", "الحالة", "المصدر"],
+      [...A, ...T].sort((a, b) => a.date.localeCompare(b.date) || poIdx(a.period) - poIdx(b.period)).map(l => trow([l.date, l.day, l.period, l.status, l.device || "-"].map(esc))));
+    return docShell(`ملف: ${tName(p)}`, "كامل المدة المسجلة", body);
+  }
+
+  function buildRegisterHtml(o, LG) {
+    const L = LG.filter(l => l.date >= o.from && l.date <= o.to && (l.status === "غائب" || l.status === "متأخر"));
+    const by = {}; L.forEach(l => { const k = String(l.id).toUpperCase(); (by[k] = by[k] || []).push(l); });
+    const ms = []; let [y, m] = o.from.split("-").map(Number); const [ey, em] = o.to.split("-").map(Number);
+    while ((y < ey || (y === ey && m <= em)) && ms.length < 24) { ms.push(`${y}-${String(m).padStart(2, "0")}`); m++; if (m > 12) { m = 1; y++; } }
+    const head = ["#", "المعرف", "الاسم واللقب", ...ms.map(mm => `${MONTHS[+mm.slice(5) - 1]}<br><small>غ / ت</small>`), "مجموع الغياب", "أيام الغياب", "مجموع التأخر", "ملاحظات"];
+    const section = (title, list, extra, first) => {
+      let ta = 0, td = 0, tt = 0;
+      const rows = list.map((p, i) => {
+        const xs = by[String(p.id).toUpperCase()] || [], A = xs.filter(l => l.status === "غائب"), T = xs.length - A.length, days = new Set(A.map(l => l.date)).size;
+        ta += A.length; td += days; tt += T;
+        const cells = ms.map(mm => { const a = A.filter(l => l.date.startsWith(mm)).length, t = xs.filter(l => l.status === "متأخر" && l.date.startsWith(mm)).length; return a || t ? `${a} / ${t}` : "—"; });
+        return trow([i + 1, esc(p.id), esc(tName(p)) + (extra ? `<br><small>${esc(p.group || "")}</small>` : ""), ...cells, A.length, days, T, ""]);
+      });
+      rows.push(`<tr style="background:#e2e8f0;font-weight:700"><td colspan="${3 + ms.length}">المجموع (${list.length})</td><td>${ta}</td><td>${td}</td><td>${tt}</td><td></td></tr>`);
+      return `<h2 class="${first ? "" : "pg"}">${esc(title)}</h2>` + tbl(head, rows);
+    };
+    const byName = (a, b) => tName(a).localeCompare(tName(b), "ar");
+    let body = "", first = true;
+    (o.cls ? [o.cls] : classesList).forEach(c => {
+      const list = people.filter(p => p.role === "تلميذ" && p.group === c).sort(byName);
+      if (!list.length) return;
+      body += section(`القسم ${c} — ${list.length} تلميذ`, list, false, first); first = false;
+    });
+    if (o.staff && !o.cls) ["أستاذ", "موظف", "عامل مهني"].forEach(r => {
+      const list = people.filter(p => p.role === r).sort(byName);
+      if (!list.length) return;
+      body += section(`${r === "أستاذ" ? "الأساتذة" : r === "موظف" ? "الموظفون" : "العمال المهنيون"} — ${list.length}`, list, true, first); first = false;
+    });
+    body += `<div style="display:flex;justify-content:space-between;margin-top:26px"><span>مستشار التربية: ..............</span><span>مدير المؤسسة: ..............</span></div>`;
+    return docShell(o.title, `من ${o.from} إلى ${o.to} — الخانة «غ / ت» = عدد الغيابات (حصص) / عدد التأخرات`, body, `@page{size:A4 landscape;margin:10mm}h2.pg{break-before:page}table{font-size:9.5pt}th,td{padding:2px 4px}`);
+  }
+
+  // ================= البحث وسجل الفصل =================
+  const schoolYearStart = () => { const n = new Date(); return n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1; };
+  function setTerm(k) {
+    const y = schoolYearStart();
+    const T = { 0: [`${y}-09-01`, `${y + 1}-06-30`], 1: [`${y}-09-01`, `${y}-12-31`], 2: [`${y + 1}-01-01`, `${y + 1}-03-31`], 3: [`${y + 1}-04-01`, `${y + 1}-06-30`] }[k];
+    $("rgFrom").value = T[0]; $("rgTo").value = T[1];
+  }
+  async function renderRegistry() {
+    const sel = $("rgClass"), keep = sel.value;
+    sel.innerHTML = `<option value="">كل الأقسام</option>` + classesList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    sel.value = keep;
+    if (!$("rgFrom").value) setTerm(0);
+    await loadHist(true); rgSearch();
+  }
+  let rgT;
+  const rgSearchDebounced = () => { clearTimeout(rgT); rgT = setTimeout(rgSearch, 200); };
+  async function rgSearch() {
+    if (!HIST) await loadHist();
+    const toks = nrm($("rgQ").value).split(/\s+/).filter(Boolean), role = $("rgRole").value;
+    const all = people.filter(p => (role === "all" || p.role === role) && toks.every(t => nrm(`${p.id} ${p.lastName} ${p.firstName} ${p.firstName} ${p.group} ${p.role}`).includes(t)));
+    $("rgInfo").textContent = `${all.length} نتيجة${all.length > 80 ? " (تُعرض أول 80، دقّق البحث)" : ""}`;
+    $("rgBody").innerHTML = all.slice(0, 80).map(p => {
+      const x = HIDX[String(p.id).toUpperCase()] || { abs: 0, late: 0 };
+      return `<tr><td>${esc(p.id)}</td><td><strong>${esc(tName(p))}</strong></td><td>${esc(p.role)}</td><td>${esc(p.group)}</td><td class="names-red"><strong>${x.abs}</strong></td><td class="names-or"><strong>${x.late}</strong></td><td><button type="button" class="btn btn-accent" style="padding:4px 10px" onclick="openProfile(${ja(p.id)})">👁️ الملف</button></td></tr>`;
+    }).join("") || `<tr><td colspan="7">لا توجد نتائج.</td></tr>`;
+  }
+  async function openProfile(id) {
+    await loadHist(true);
+    const p = people.find(x => x.id === id); if (!p) return;
+    showHtml(`ملف: ${tName(p)}`, buildProfileHtml(p, HIST.logs));
+  }
+  async function rgReport(mode) {
+    await loadHist(true);
+    let from = $("rgFrom").value, to = $("rgTo").value;
+    if (!from || !to) return alert("حدد بداية الفترة ونهايتها، أو اختر الثلاثي.");
+    if (from > to) [from, to] = [to, from];
+    const o = { from, to, cls: $("rgClass").value, staff: $("rgStaff").checked };
+    o.title = `سجل الغياب والتأخر — ${o.cls || "كل الأقسام"}`;
+    showHtml(o.title, buildRegisterHtml(o, HIST.logs), mode === 1);
+    if (mode === 2) storeCurrentReport();
+  }
+
+  // ================= الصور والنشر الآمن =================
+  async function savePhotosToDisk() {
+    if (!dirHandle || !(await ensureDiskPermission(true))) return alert("اختر مجلد الحفظ أولاً (Chrome أو Edge على الحاسوب).");
+    const withPh = people.filter(p => p.photo && p.photo.startsWith("data:"));
+    if (!withPh.length) return toast("لا توجد صور مخزّنة في المتصفح.");
+    let n = 0;
+    for (const p of withPh) {
+      try { const b = await (await fetch(p.photo)).blob(); await writeToDisk(`${p.id}.${b.type.includes("png") ? "png" : "jpg"}`, b, "الصور"); n++; } catch (e) {}
+    }
+    toast(`حُفظت ${n} صورة في مجلد «الصور»`);
+    if (n === withPh.length && confirm("حُفظت كل الصور على القرص.\nحذفها من ذاكرة المتصفح لتخفيف الحجم وزيادة الخصوصية؟ (تُستعاد بزر «استرجاع الصور من القرص»)")) {
+      withPh.forEach(p => { p.photo = ""; }); saveState(); renderCards();
+    }
+  }
+  async function restorePhotosFromDisk() {
+    if (!dirHandle || !(await ensureDiskPermission(true))) return alert("اختر مجلد الحفظ أولاً.");
+    let n = 0;
+    try {
+      const dir = await dirHandle.getDirectoryHandle("الصور");
+      for await (const [name, h] of dir.entries()) {
+        if (h.kind !== "file") continue;
+        const p = people.find(x => x.id === name.replace(/\.[^.]+$/, "")); if (!p) continue;
+        const file = await h.getFile();
+        p.photo = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+        n++;
+      }
+    } catch (e) { return alert("تعذر القراءة: لا يوجد مجلد «الصور» في المجلد المختار."); }
+    saveState(); renderCards(); toast(`استُرجعت ${n} صورة`);
+  }
+  async function exportPublicBuild() {
+    let src;
+    try { src = await (await fetch(location.href.split("#")[0], { cache: "no-store" })).text(); }
+    catch (e) { return alert("تعذر قراءة الصفحة. افتحها من الرابط (https) ثم أعد المحاولة."); }
+    const clean = src.replace(/const defaultPeople = \[[\s\S]*?\n  \];/, "const defaultPeople = [];");
+    const leaks = people.filter(p => clean.includes(`"${p.id}"`) || (String(p.guardian || "").replace(/\D/g, "").length >= 8 && clean.includes(String(p.guardian).replace(/\D/g, ""))));
+    downloadFile("index.html", clean, "text/html;charset=utf-8");
+    toast(leaks.length ? `⚠️ وُجد ${leaks.length} أثر لبيانات داخل الملف، راجعه قبل النشر` : "تم: النسخة لا تحوي أي بيانات. ارفعها إلى GitHub باسم index.html");
+  }
+
   function initLock() {
     showLock(SEC ? "unlock" : "setup");
   }
